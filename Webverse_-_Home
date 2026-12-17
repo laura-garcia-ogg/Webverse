@@ -1,0 +1,766 @@
+<div id="webverse-extra">
+
+<style>
+#webverse-extra {
+  --bg: #162B3B;
+  --card: #29485B;
+  --cyan: #45D6E8;
+  --blue: #328BFF;
+  --purple: #A77BFF;
+  --pink: #E879F9;
+  --white: #FFFFFF;
+  --muted: #B8C9D5;
+  background:
+    radial-gradient(ellipse at 10% 12%,rgba(69,214,232,.15),transparent 35%),
+    radial-gradient(ellipse at 90% 40%,rgba(155,109,255,.13),transparent 35%),
+    var(--bg);
+  color: var(--white);
+  font-family: Arial,sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+#webverse-extra * {
+  box-sizing: border-box;
+}
+
+#webverse-extra a {
+  text-decoration: none;
+}
+
+#webverse-extra .wv-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 65px 28px;
+}
+
+/* HERO */
+
+#webverse-extra .wv-hero {
+  position: relative;
+  padding: 100px 20px 105px;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center,rgba(69,214,232,.15),transparent 60%),
+    linear-gradient(180deg,rgba(13,25,48,.75),transparent);
+}
+
+#webverse-extra .wv-orbit {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(69,214,232,.16);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  animation: wvOrbit 35s linear infinite;
+  pointer-events: none;
+}
+
+#webverse-extra .wv-orbit:before,
+#webverse-extra .wv-orbit:after {
+  content: "";
+  position: absolute;
+  border: 1px dashed rgba(167,123,255,.18);
+  border-radius: 50%;
+}
+
+#webverse-extra .wv-orbit:before {
+  inset: 45px;
+}
+
+#webverse-extra .wv-orbit:after {
+  inset: 100px;
+}
+
+@keyframes wvOrbit {
+  to { rotate: 360deg; }
+}
+
+#webverse-extra .wv-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+#webverse-extra .wv-eyebrow {
+  display: inline-block;
+  padding: 10px 18px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(69,214,232,.4);
+  border-radius: 30px;
+  color: var(--cyan);
+  background: rgba(69,214,232,.08);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+#webverse-extra .wv-hero h1 {
+  margin: 0;
+  font-size: clamp(35px,6vw,68px);
+  line-height: 1.15;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(100deg,#FFFFFF,#45D6E8,#A77BFF,#FFFFFF);
+  background-size: 250% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: wvGradient 7s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(69,214,232,.2));
+}
+
+@keyframes wvGradient {
+  to { background-position: 250% center; }
+}
+
+#webverse-extra .wv-hero p {
+  max-width: 700px;
+  margin: 25px auto 0;
+  color: #D1E0EA;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* SECTION HEADINGS */
+
+#webverse-extra .wv-heading {
+  margin-bottom: 35px;
+}
+
+#webverse-extra .wv-kicker {
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2.5px;
+}
+
+#webverse-extra .wv-heading h2 {
+  margin: 12px 0;
+  font-size: clamp(26px,4vw,36px);
+  color: white;
+}
+
+#webverse-extra .wv-line {
+  width: 75px;
+  height: 3px;
+  border-radius: 5px;
+  background: linear-gradient(90deg,var(--cyan),var(--purple));
+  box-shadow: 0 0 13px rgba(69,214,232,.5);
+}
+
+#webverse-extra .wv-heading p {
+  max-width: 760px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* CATEGORY GRID */
+
+#webverse-extra .wv-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
+}
+
+#webverse-extra .wv-category {
+  position: relative;
+  display: block;
+  min-height: 190px;
+  padding: 23px;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(145deg,#29485B,#1B354A);
+  border: 1px solid rgba(69,214,232,.2);
+  border-radius: 19px;
+  transition: .3s;
+}
+
+#webverse-extra .wv-category:before {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  right: -60px;
+  bottom: -65px;
+  background: var(--glow);
+  filter: blur(45px);
+  opacity: .3;
+  transition: .3s;
+}
+
+#webverse-extra .wv-category:hover {
+  transform: translateY(-7px);
+  border-color: var(--glow);
+  box-shadow: 0 12px 30px rgba(0,0,0,.2),
+              0 0 20px color-mix(in srgb,var(--glow) 25%,transparent);
+}
+
+#webverse-extra .wv-category:hover:before {
+  opacity: .65;
+  transform: scale(1.3);
+}
+
+#webverse-extra .wv-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 17px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  color: var(--glow);
+  font-size: 23px;
+  transition: .3s;
+}
+
+#webverse-extra .wv-category:hover .wv-icon {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+#webverse-extra .wv-category h3 {
+  position: relative;
+  margin: 0 0 9px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#webverse-extra .wv-category p {
+  position: relative;
+  margin: 0 0 17px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#webverse-extra .wv-category span:last-child {
+  position: relative;
+  color: var(--glow);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: .8px;
+}
+
+/* FEATURED TOOLS */
+
+#webverse-extra .wv-featured {
+  background: linear-gradient(90deg,rgba(69,214,232,.04),rgba(155,109,255,.07));
+  border-top: 1px solid rgba(69,214,232,.12);
+  border-bottom: 1px solid rgba(69,214,232,.12);
+}
+
+#webverse-extra .wv-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+
+#webverse-extra .wv-tool {
+  display: flex;
+  flex-direction: column;
+  padding: 23px;
+  min-height: 215px;
+  background: rgba(41,72,91,.8);
+  border: 1px solid rgba(69,214,232,.18);
+  border-radius: 19px;
+  transition: .3s;
+}
+
+#webverse-extra .wv-tool:hover {
+  transform: translateY(-6px);
+  border-color: var(--cyan);
+  box-shadow: 0 10px 28px rgba(69,214,232,.12);
+}
+
+#webverse-extra .wv-tool-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 15px;
+}
+
+#webverse-extra .wv-logo {
+  width: 48px;
+  height: 48px;
+  padding: 7px;
+  background: white;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+#webverse-extra .wv-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#webverse-extra .wv-tool h3 {
+  margin: 0;
+  color: white;
+  font-size: 16px;
+}
+
+#webverse-extra .wv-tool p {
+  flex-grow: 1;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+#webverse-extra .wv-tool-link {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* DISCOVER MORE */
+
+#webverse-extra .wv-discover-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 17px;
+}
+
+#webverse-extra .wv-discover {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(41,72,91,.7);
+  border: 1px solid rgba(167,123,255,.2);
+  border-radius: 16px;
+  transition: .3s;
+}
+
+#webverse-extra .wv-discover:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple);
+  box-shadow: 0 8px 20px rgba(155,109,255,.13);
+}
+
+#webverse-extra .wv-discover-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  color: #C8B3FF;
+  background: rgba(155,109,255,.13);
+  font-size: 20px;
+}
+
+#webverse-extra .wv-discover h3 {
+  margin: 0 0 5px;
+  color: white;
+  font-size: 14px;
+}
+
+#webverse-extra .wv-discover p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ABOUT */
+
+#webverse-extra .wv-about-panel {
+  padding: 45px 30px;
+  text-align: center;
+  background: linear-gradient(130deg,rgba(41,72,91,.85),rgba(27,39,71,.9));
+  border: 1px solid rgba(69,214,232,.25);
+  border-radius: 24px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.15);
+}
+
+#webverse-extra .wv-about-panel h2 {
+  margin: 12px 0 18px;
+  font-size: 30px;
+}
+
+#webverse-extra .wv-about-panel p {
+  max-width: 750px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+#webverse-extra .wv-tagline {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* FOOTER */
+
+#webverse-extra .wv-footer {
+  padding: 30px;
+  background: #101B2C;
+  border-top: 1px solid rgba(69,214,232,.2);
+}
+
+#webverse-extra .wv-footer-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+#webverse-extra .wv-footer strong {
+  color: white;
+  letter-spacing: 2px;
+}
+
+#webverse-extra .wv-footer p {
+  color: #91A8B8;
+  font-size: 11px;
+}
+
+#webverse-extra .wv-footer a {
+  color: var(--muted);
+  font-size: 11px;
+  margin-left: 15px;
+}
+
+#webverse-extra .wv-footer a:hover {
+  color: var(--cyan);
+}
+
+/* REVEAL */
+
+#webverse-extra .wv-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: .7s ease;
+}
+
+#webverse-extra .wv-reveal.wv-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  #webverse-extra .wv-category-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  #webverse-extra .wv-tool-grid,
+  #webverse-extra .wv-discover-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px) {
+  #webverse-extra .wv-container {
+    padding: 50px 18px;
+  }
+
+  #webverse-extra .wv-hero {
+    padding: 75px 18px;
+  }
+
+  #webverse-extra .wv-orbit {
+    width: 340px;
+    height: 340px;
+  }
+
+  #webverse-extra .wv-category-grid,
+  #webverse-extra .wv-tool-grid,
+  #webverse-extra .wv-discover-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #webverse-extra .wv-footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #webverse-extra *,
+  #webverse-extra *:before,
+  #webverse-extra *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+
+<!-- HERO HEADER -->
+
+<header class="wv-hero">
+  <div class="wv-orbit"></div>
+  <div class="wv-hero-content">
+    <div class="wv-eyebrow">✦ YOUR DIGITAL UNIVERSE ✦</div>
+    <h1>EXPLORE THE DIGITAL UNIVERSE</h1>
+    <p>
+      Discover tools, resources and knowledge beyond limits.
+      Explore a universe of digital possibilities.
+    </p>
+  </div>
+</header>
+
+<!-- CATEGORIES -->
+
+<section class="wv-container" id="wv-categories">
+  <div class="wv-heading wv-reveal">
+    <span class="wv-kicker">EXPLORE THE UNIVERSE</span>
+    <h2>EXPLORE CATEGORIES</h2>
+    <div class="wv-line"></div>
+    <p>
+      Explore a wide range of digital resources organized into different
+      categories. Discover new tools, platforms and websites for your
+      interests, projects and everyday activities.
+    </p>
+  </div>
+
+  <div class="wv-category-grid">
+
+    <a class="wv-category wv-reveal" style="--glow:#45D6E8"
+       href="https://sites.google.com/view/my-webverse/artificial-intelligence">
+      <div class="wv-icon">✧</div>
+      <h3>ARTIFICIAL INTELLIGENCE (AI)</h3>
+      <p>AI assistants, generators and intelligent digital tools.</p>
+      <span>EXPLORE RESOURCES →</span>
+    </a>
+
+    <a class="wv-category wv-reveal" style="--glow:#328BFF"
+       href="https://sites.google.com/view/my-webverse/web-development">
+      <div class="wv-icon">⌘</div>
+      <h3>WEB DEVELOPMENT</h3>
+      <p>Programming, web development and coding resources.</p>
+      <span>EXPLORE RESOURCES →</span>
+    </a>
+
+    <a class="wv-category wv-reveal" style="--glow:#E879F9"
+       href="https://sites.google.com/view/my-webverse/designing-creative">
+      <div class="wv-icon">✿</div>
+      <h3>DESIGNING &amp; CREATIVE</h3>
+      <p>Graphic design, illustration and creative platforms.</p>
+      <span>EXPLORE RESOURCES →</span>
+    </a>
+
+    <a class="wv-category wv-reveal" style="--glow:#A77BFF"
+       href="https://sites.google.com/view/my-webverse/education">
+      <div class="wv-icon">✦</div>
+      <h3>EDUCATION</h3>
+      <p>Learning platforms, educational tools and knowledge.</p>
+      <span>EXPLORE RESOURCES →</span>
+    </a>
+
+    <a class="wv-category wv-reveal" style="--glow:#45D6E8"
+       href="https://sites.google.com/view/my-webverse/productivity">
+      <div class="wv-icon">◈</div>
+      <h3>PRODUCTIVITY</h3>
+      <p>Task management, planning and organization tools.</p>
+      <span>EXPLORE RESOURCES →</span>
+    </a>
+
+    <a class="wv-category wv-reveal" style="--glow:#328BFF"
+       href="https://sites.google.com/view/my-webverse/tech-computing">
+      <div class="wv-icon">⌘</div>
+      <h3>TECH &amp; COMPUTING</h3>
+      <p>Software, computing platforms and technical resources.</p>
+      <span>EXPLORE RESOURCES →</span>
+    </a>
+
+    <a class="wv-category wv-reveal" style="--glow:#E879F9"
+       href="https://sites.google.com/view/my-webverse/music-dj">
+      <div class="wv-icon">♫</div>
+      <h3>MUSIC &amp; DJ</h3>
+      <p>Music production, DJ software and audio tools.</p>
+      <span>EXPLORE RESOURCES →</span>
+    </a>
+
+    <a class="wv-category wv-reveal" style="--glow:#A77BFF"
+       href="https://sites.google.com/view/my-webverse/media-multimedia">
+      <div class="wv-icon">▶</div>
+      <h3>MEDIA &amp; MULTIMEDIA</h3>
+      <p>Video, audio, animation and multimedia resources.</p>
+      <span>EXPLORE RESOURCES →</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- FEATURED TOOLS -->
+
+<section class="wv-featured">
+  <div class="wv-container">
+
+    <div class="wv-heading wv-reveal">
+      <span class="wv-kicker">HANDPICKED RESOURCES</span>
+      <h2>FEATURED TOOLS</h2>
+      <div class="wv-line"></div>
+      <p>
+        Discover some selected digital tools and platforms worth exploring.
+        Start your journey with these useful resources.
+      </p>
+    </div>
+
+    <div class="wv-tool-grid">
+
+      <a class="wv-tool wv-reveal" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+        <div class="wv-tool-top">
+          <div class="wv-logo">
+            <img src="https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128" alt="ChatGPT">
+          </div>
+          <h3>ChatGPT</h3>
+        </div>
+        <p>AI assistant for writing, learning, brainstorming and creative tasks.</p>
+        <span class="wv-tool-link">VISIT WEBSITE →</span>
+      </a>
+
+      <a class="wv-tool wv-reveal" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">
+        <div class="wv-tool-top">
+          <div class="wv-logo">
+            <img src="https://www.google.com/s2/favicons?domain=canva.com&sz=128" alt="Canva">
+          </div>
+          <h3>Canva</h3>
+        </div>
+        <p>Design graphics, presentations and creative digital content.</p>
+        <span class="wv-tool-link">VISIT WEBSITE →</span>
+      </a>
+
+      <a class="wv-tool wv-reveal" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+        <div class="wv-tool-top">
+          <div class="wv-logo">
+            <img src="https://www.google.com/s2/favicons?domain=github.com&sz=128" alt="GitHub">
+          </div>
+          <h3>GitHub</h3>
+        </div>
+        <p>Explore repositories, manage code and collaborate on projects.</p>
+        <span class="wv-tool-link">VISIT WEBSITE →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- DISCOVER MORE -->
+
+<section class="wv-container">
+  <div class="wv-heading wv-reveal">
+    <span class="wv-kicker">GO BEYOND THE ORDINARY</span>
+    <h2>DISCOVER MORE</h2>
+    <div class="wv-line"></div>
+    <p>
+      Explore interesting destinations, discover new possibilities
+      and find inspiration across the digital universe.
+    </p>
+  </div>
+
+  <div class="wv-discover-grid">
+
+    <a class="wv-discover wv-reveal" href="https://www.nasa.gov/" target="_blank" rel="noopener noreferrer">
+      <span class="wv-discover-icon">✦</span>
+      <div><h3>NASA</h3><p>Space exploration and science.</p></div>
+    </a>
+
+    <a class="wv-discover wv-reveal" href="https://radio.garden/" target="_blank" rel="noopener noreferrer">
+      <span class="wv-discover-icon">◎</span>
+      <div><h3>Radio Garden</h3><p>Explore radio stations worldwide.</p></div>
+    </a>
+
+    <a class="wv-discover wv-reveal" href="https://www.bandlab.com/" target="_blank" rel="noopener noreferrer">
+      <span class="wv-discover-icon">♫</span>
+      <div><h3>BandLab</h3><p>Online music creation and recording.</p></div>
+    </a>
+
+    <a class="wv-discover wv-reveal" href="https://mixxx.org/" target="_blank" rel="noopener noreferrer">
+      <span class="wv-discover-icon">♫</span>
+      <div><h3>Mixxx</h3><p>Free DJ mixing software.</p></div>
+    </a>
+
+    <a class="wv-discover wv-reveal" href="https://www.audiotool.com/" target="_blank" rel="noopener noreferrer">
+      <span class="wv-discover-icon">♪</span>
+      <div><h3>Audiotool</h3><p>Online music production studio.</p></div>
+    </a>
+
+    <a class="wv-discover wv-reveal" href="https://www.chosic.com/" target="_blank" rel="noopener noreferrer">
+      <span class="wv-discover-icon">✧</span>
+      <div><h3>Chosic</h3><p>Music discovery and playlists.</p></div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="wv-container">
+  <div class="wv-about-panel wv-reveal">
+    <span class="wv-kicker">WELCOME TO OUR UNIVERSE</span>
+    <h2>ABOUT WEBVERSE</h2>
+    <p>
+      Webverse is a digital resource directory designed to help you discover
+      useful websites, online tools and platforms from across the internet.
+      Explore different categories, find new resources and expand your
+      digital horizons.
+    </p>
+    <span class="wv-tagline">EXPLORE · DISCOVER · CREATE</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="wv-footer">
+  <div class="wv-footer-inner">
+    <div>
+      <strong>✧ WEBVERSE</strong>
+      <p>Explore the digital universe.</p>
+    </div>
+
+    <div>
+      <a href="#wv-categories">CATEGORIES</a>
+      <a href="#wv-featured">FEATURED</a>
+      <a href="#wv-about">ABOUT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  const root = document.getElementById("webverse-extra");
+  if (!root) return;
+
+  const items = root.querySelectorAll(".wv-reveal");
+
+  if ("IntersectionObserver" in window &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("wv-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    items.forEach(item => observer.observe(item));
+
+  } else {
+    items.forEach(item => item.classList.add("wv-visible"));
+  }
+})();
+</script>
+
+</div>

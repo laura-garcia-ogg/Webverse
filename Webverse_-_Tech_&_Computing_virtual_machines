@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Virtual Machines & Emulators</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 28px;
+    background: #162B3B;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.tech-section {
+    margin-bottom: 55px;
+}
+
+.tech-heading {
+    color: #45D6E8;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.category-description {
+    color: #B8C9D5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tech-card {
+    display: flex;
+    flex-direction: column;
+    background: #29485B;
+    border: 1px solid rgba(69, 214, 232, 0.18);
+    border-radius: 20px;
+    padding: 20px;
+    min-height: 205px;
+    text-decoration: none;
+    color: #FFFFFF;
+    transition: all 0.3s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-6px);
+    border-color: #45D6E8;
+    box-shadow: 0 8px 25px rgba(69, 214, 232, 0.18);
+}
+
+.logo-box {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.tech-card:hover .logo-box {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.logo-box img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.tech-card h3 {
+    font-size: 17px;
+    margin: 0 0 9px;
+    color: #FFFFFF;
+}
+
+.tech-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #B8C9D5;
+    margin: 0 0 18px;
+    flex-grow: 1;
+}
+
+.visit {
+    color: #45D6E8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+}
+
+@media (max-width: 850px) {
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    body {
+        padding: 18px;
+    }
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-heading {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- VIRTUAL MACHINES -->
+
+<section class="tech-section">
+
+<h2 class="tech-heading">💻 Virtual Machines</h2>
+
+<p class="category-description">
+Software platforms for creating, running and managing virtual computers
+and operating systems on physical devices.
+</p>
+
+<div class="tech-grid">
+
+<a class="tech-card" href="https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=vmware.com&sz=128" alt="VMware logo">
+    </div>
+    <h3>VMware Workstation</h3>
+    <p>Run multiple operating systems as virtual machines on Windows and Linux computers.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.virtualbox.org/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=virtualbox.org&sz=128" alt="VirtualBox logo">
+    </div>
+    <h3>Oracle VirtualBox</h3>
+    <p>Create and manage virtual machines on Windows, macOS and Linux.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/overview" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=microsoft.com&sz=128" alt="Hyper-V logo">
+    </div>
+    <h3>Microsoft Hyper-V</h3>
+    <p>Microsoft's virtualization platform for creating and managing virtual machines.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.parallels.com/products/desktop/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=parallels.com&sz=128" alt="Parallels logo">
+    </div>
+    <h3>Parallels Desktop</h3>
+    <p>Run Windows and other operating systems alongside macOS on Mac computers.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://mac.getutm.app/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=getutm.app&sz=128" alt="UTM logo">
+    </div>
+    <h3>UTM</h3>
+    <p>Run virtual machines and emulate different processor architectures on Apple devices.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.qemu.org/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=qemu.org&sz=128" alt="QEMU logo">
+    </div>
+    <h3>QEMU</h3>
+    <p>Open-source machine emulator and virtualizer for running different operating systems.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.proxmox.com/en/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=proxmox.com&sz=128" alt="Proxmox logo">
+    </div>
+    <h3>Proxmox VE</h3>
+    <p>Manage virtual machines and containers through a web-based server platform.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://apps.gnome.org/Boxes/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=gnome.org&sz=128" alt="GNOME Boxes logo">
+    </div>
+    <h3>GNOME Boxes</h3>
+    <p>A desktop application for creating and managing virtual machines on Linux.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://virt-manager.org/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=virt-manager.org&sz=128" alt="virt-manager logo">
+    </div>
+    <h3>virt-manager</h3>
+    <p>Manage virtual machines using a graphical interface for Linux virtualization systems.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://emupedia.net/beta/emuos/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=emupedia.net&sz=128" alt="EmuOS logo">
+    </div>
+    <h3>EmuOS</h3>
+    <p>Explore retro operating systems such as Windows 95, Windows 98 and Windows ME directly in your browser.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://canonical.com/multipass" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=canonical.com&sz=128" alt="Multipass logo">
+    </div>
+    <h3>Multipass</h3>
+    <p>Launch and manage lightweight Ubuntu virtual machines on desktop computers.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://developer.hashicorp.com/vagrant" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=hashicorp.com&sz=128" alt="Vagrant logo">
+    </div>
+    <h3>Vagrant</h3>
+    <p>Automate the creation and configuration of reproducible development environments.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=microsoft.com&sz=128" alt="Windows Sandbox logo">
+    </div>
+    <h3>Windows Sandbox</h3>
+    <p>Run applications in a temporary isolated desktop environment on supported Windows editions.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+</div>
+</section>
+
+
+<!-- EMULATORS -->
+
+<section class="tech-section">
+
+<h2 class="tech-heading">🎮 Emulators</h2>
+
+<p class="category-description">
+Software that reproduces the behaviour of other devices, operating systems
+and gaming platforms on your computer or mobile device.
+</p>
+
+<div class="tech-grid">
+
+<a class="tech-card" href="https://developer.android.com/studio" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=developer.android.com&sz=128" alt="Android Studio logo">
+    </div>
+    <h3>Android Studio Emulator</h3>
+    <p>Run virtual Android devices on your computer with different device configurations.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.genymotion.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=genymotion.com&sz=128" alt="Genymotion logo">
+    </div>
+    <h3>Genymotion</h3>
+    <p>Emulate Android devices on desktop computers and in cloud environments.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.bluestacks.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=bluestacks.com&sz=128" alt="BlueStacks logo">
+    </div>
+    <h3>BlueStacks</h3>
+    <p>Run Android applications and mobile games on Windows and macOS computers.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.ldplayer.net/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=ldplayer.net&sz=128" alt="LDPlayer logo">
+    </div>
+    <h3>LDPlayer</h3>
+    <p>An Android emulator for running mobile applications and games on Windows.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.memuplay.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=memuplay.com&sz=128" alt="MEmu logo">
+    </div>
+    <h3>MEmu Play</h3>
+    <p>Run Android applications and games in an emulated environment on Windows.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.bignox.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=bignox.com&sz=128" alt="NoxPlayer logo">
+    </div>
+    <h3>NoxPlayer</h3>
+    <p>Use Android applications and games on a Windows or macOS computer.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.retroarch.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=retroarch.com&sz=128" alt="RetroArch logo">
+    </div>
+    <h3>RetroArch</h3>
+    <p>A multi-system emulation platform that brings different emulator cores together.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://dolphin-emu.org/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=dolphin-emu.org&sz=128" alt="Dolphin logo">
+    </div>
+    <h3>Dolphin Emulator</h3>
+    <p>Emulate Nintendo GameCube and Wii systems on computers and compatible devices.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://pcsx2.net/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=pcsx2.net&sz=128" alt="PCSX2 logo">
+    </div>
+    <h3>PCSX2</h3>
+    <p>A PlayStation 2 emulator for running compatible games on Windows, Linux and macOS.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://rpcs3.net/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=rpcs3.net&sz=128" alt="RPCS3 logo">
+    </div>
+    <h3>RPCS3</h3>
+    <p>An open-source PlayStation 3 emulator for compatible desktop computers.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.ppsspp.org/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=ppsspp.org&sz=128" alt="PPSSPP logo">
+    </div>
+    <h3>PPSSPP</h3>
+    <p>Emulate the PlayStation Portable (PSP) on computers and mobile devices.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.dosbox.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=dosbox.com&sz=128" alt="DOSBox logo">
+    </div>
+    <h3>DOSBox</h3>
+    <p>Run classic DOS applications and software in an emulated environment.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+</div>
+</section>
+
+</body>
+</html>

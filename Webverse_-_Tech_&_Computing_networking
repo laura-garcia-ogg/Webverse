@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Networking & Cybersecurity</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 28px;
+    background: #162B3B;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.tech-section {
+    margin-bottom: 55px;
+}
+
+.tech-heading {
+    color: #45D6E8;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.category-description {
+    color: #B8C9D5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tech-card {
+    display: flex;
+    flex-direction: column;
+    background: #29485B;
+    border: 1px solid rgba(69, 214, 232, 0.18);
+    border-radius: 20px;
+    padding: 20px;
+    min-height: 205px;
+    text-decoration: none;
+    color: #FFFFFF;
+    transition: all 0.3s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-6px);
+    border-color: #45D6E8;
+    box-shadow: 0 8px 25px rgba(69, 214, 232, 0.18);
+}
+
+.logo-box {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.tech-card:hover .logo-box {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.logo-box img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.tech-card h3 {
+    font-size: 17px;
+    margin: 0 0 9px;
+    color: #FFFFFF;
+}
+
+.tech-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #B8C9D5;
+    margin: 0 0 18px;
+    flex-grow: 1;
+}
+
+.visit {
+    color: #45D6E8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+}
+
+@media (max-width: 850px) {
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    body {
+        padding: 18px;
+    }
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-heading {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NETWORKING -->
+
+<section class="tech-section">
+
+<h2 class="tech-heading">🌐 Networking</h2>
+
+<p class="category-description">
+Useful online tools and services for checking internet connections,
+analysing networks, and looking up IP and DNS information.
+</p>
+
+<div class="tech-grid">
+
+<a class="tech-card" href="https://www.speedtest.net/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=speedtest.net&sz=128" alt="Speedtest logo">
+    </div>
+    <h3>Speedtest</h3>
+    <p>Measure your internet download speed, upload speed and ping.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://fast.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=fast.com&sz=128" alt="Fast.com logo">
+    </div>
+    <h3>Fast.com</h3>
+    <p>Quickly check your internet connection speed with a simple interface.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://speed.cloudflare.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=cloudflare.com&sz=128" alt="Cloudflare logo">
+    </div>
+    <h3>Cloudflare Speed Test</h3>
+    <p>Test connection speed, latency, jitter and other network performance metrics.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.nperf.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=nperf.com&sz=128" alt="nPerf logo">
+    </div>
+    <h3>nPerf</h3>
+    <p>Evaluate internet performance, browsing speed and streaming quality.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.fing.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=fing.com&sz=128" alt="Fing logo">
+    </div>
+    <h3>Fing</h3>
+    <p>Discover and identify devices connected to your own local network.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://ui.com/wifiman" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=ui.com&sz=128" alt="WiFiman logo">
+    </div>
+    <h3>WiFiman</h3>
+    <p>Analyse Wi-Fi connections and explore nearby wireless network information.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://dnschecker.org/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=dnschecker.org&sz=128" alt="DNS Checker logo">
+    </div>
+    <h3>DNS Checker</h3>
+    <p>Check DNS records and monitor DNS propagation across different locations.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.whatsmydns.net/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=whatsmydns.net&sz=128" alt="WhatsMyDNS logo">
+    </div>
+    <h3>WhatsMyDNS</h3>
+    <p>Check how DNS changes are distributed around the world.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://mxtoolbox.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=mxtoolbox.com&sz=128" alt="MXToolbox logo">
+    </div>
+    <h3>MXToolbox</h3>
+    <p>Look up DNS records, mail server information and domain-related data.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://ipinfo.io/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=ipinfo.io&sz=128" alt="IPinfo logo">
+    </div>
+    <h3>IPinfo</h3>
+    <p>Find information about IP addresses, networks and internet providers.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://stat.ripe.net/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=ripe.net&sz=128" alt="RIPEstat logo">
+    </div>
+    <h3>RIPEstat</h3>
+    <p>Explore public information about IP addresses, networks and routing.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://ping.pe/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=ping.pe&sz=128" alt="Ping.pe logo">
+    </div>
+    <h3>Ping.pe</h3>
+    <p>Check network connectivity and latency from different locations.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+</div>
+</section>
+
+
+<!-- CYBERSECURITY -->
+
+<section class="tech-section">
+
+<h2 class="tech-heading">🔐 Cybersecurity</h2>
+
+<p class="category-description">
+Practical security tools for checking suspicious files and websites,
+managing passwords, and evaluating online security.
+</p>
+
+<div class="tech-grid">
+
+<a class="tech-card" href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=virustotal.com&sz=128" alt="VirusTotal logo">
+    </div>
+    <h3>VirusTotal</h3>
+    <p>Check suspicious files and URLs using multiple security scanning engines.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://safebrowsing.google.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=safebrowsing.google.com&sz=128" alt="Google Safe Browsing logo">
+    </div>
+    <h3>Google Safe Browsing</h3>
+    <p>Check websites for potential security threats and unsafe content.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=haveibeenpwned.com&sz=128" alt="Have I Been Pwned logo">
+    </div>
+    <h3>Have I Been Pwned</h3>
+    <p>Check whether an email address appears in known data breaches.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://bitwarden.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=bitwarden.com&sz=128" alt="Bitwarden logo">
+    </div>
+    <h3>Bitwarden</h3>
+    <p>Store, organise and manage passwords securely with a password manager.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://proton.me/pass" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=proton.me&sz=128" alt="Proton Pass logo">
+    </div>
+    <h3>Proton Pass</h3>
+    <p>Manage passwords and protect your online accounts with secure storage.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.malwarebytes.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=malwarebytes.com&sz=128" alt="Malwarebytes logo">
+    </div>
+    <h3>Malwarebytes</h3>
+    <p>Security software designed to detect and help protect against malware.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.eset.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=eset.com&sz=128" alt="ESET logo">
+    </div>
+    <h3>ESET</h3>
+    <p>Explore antivirus and cybersecurity solutions for computers and devices.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.microsoft.com/en-us/windows/comprehensive-security" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=microsoft.com&sz=128" alt="Microsoft Security logo">
+    </div>
+    <h3>Microsoft Security</h3>
+    <p>Explore built-in Windows security features and device protection tools.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.ssllabs.com/ssltest/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=ssllabs.com&sz=128" alt="Qualys SSL Labs logo">
+    </div>
+    <h3>Qualys SSL Labs</h3>
+    <p>Evaluate the SSL/TLS configuration of a public website.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://securityheaders.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=securityheaders.com&sz=128" alt="SecurityHeaders logo">
+    </div>
+    <h3>SecurityHeaders</h3>
+    <p>Check the HTTP security headers configured on a public website.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://sitecheck.sucuri.net/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=sucuri.net&sz=128" alt="Sucuri SiteCheck logo">
+    </div>
+    <h3>Sucuri SiteCheck</h3>
+    <p>Scan public websites for malware indicators and other security issues.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+<a class="tech-card" href="https://www.urlvoid.com/" target="_blank" rel="noopener noreferrer">
+    <div class="logo-box">
+        <img src="https://www.google.com/s2/favicons?domain=urlvoid.com&sz=128" alt="URLVoid logo">
+    </div>
+    <h3>URLVoid</h3>
+    <p>Check domain reputation and look for potential website security risks.</p>
+    <span class="visit">VISIT WEBSITE →</span>
+</a>
+
+</div>
+</section>
+
+</body>
+</html>
