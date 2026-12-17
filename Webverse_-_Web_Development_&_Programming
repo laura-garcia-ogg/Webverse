@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Development & Programming - Webverse</title>
+
+<style>
+/* ===== HERO ===== */
+
+.edu-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #192D3B, #162B3B);
+    border-radius: 22px;
+    padding: 55px 45px;
+    margin-bottom: 42px;
+    min-height: 310px;
+    isolation: isolate;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    animation: fadeInUp 1s ease both;
+}
+
+.hero-label {
+    color: #45D6E8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero-title {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.05;
+    margin: 0 0 18px;
+    font-weight: 800;
+    background: linear-gradient(100deg, #FFFFFF, #45D6E8, #FFFFFF);
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: titleGlow 6s linear infinite;
+}
+
+@keyframes titleGlow {
+    to { background-position: 200% center; }
+}
+
+.hero-line {
+    width: 130px;
+    height: 2px;
+    background: #29485B;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.hero-line span {
+    display: block;
+    height: 100%;
+    width: 35px;
+    background: #45D6E8;
+    box-shadow: 0 0 12px #45D6E8;
+    animation: lineMove 3s ease-in-out infinite;
+}
+
+@keyframes lineMove {
+    from { transform: translateX(-40px); }
+    to { transform: translateX(140px); }
+}
+
+.hero-subtitle {
+    font-size: 21px;
+    font-weight: 600;
+    color: #B8C9D5;
+    margin-bottom: 13px;
+}
+
+.hero-description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #D1DDE5;
+    max-width: 650px;
+    text-align: justify;
+}
+
+/* ===== CATEGORY INDEX ===== */
+
+.edu-index {
+    margin-bottom: 65px;
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+.index-title {
+    color: #FFFFFF;
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 1px;
+    margin: 0 0 10px;
+}
+
+.index-description {
+    text-align: center;
+    color: #B8C9D5;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.index-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.index-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    min-height: 72px;
+    background: #29485B;
+    border: 1px solid rgba(69,214,232,0.2);
+    border-radius: 15px;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.index-button:hover {
+    transform: translateY(-5px);
+    background: #31576D;
+    border-color: #45D6E8;
+    box-shadow: 0 7px 22px rgba(69,214,232,0.18);
+}
+
+.index-icon { font-size: 25px; }
+
+.index-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.index-arrow {
+    color: #45D6E8;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.index-button:hover .index-arrow {
+    transform: translateY(4px);
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-section {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+/* ===== GENERAL STYLE ===== */
+
+body {
+    margin: 0;
+    padding: 28px;
+    background: #162B3B;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.edu-section {
+    margin-bottom: 55px;
+    scroll-margin-top: 25px;
+}
+
+.edu-heading {
+    color: #45D6E8;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.edu-description {
+    color: #B8C9D5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    text-align: justify;
+}
+
+.edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.edu-card {
+    display: flex;
+    flex-direction: column;
+    background: #29485B;
+    border: 1px solid rgba(69, 214, 232, 0.18);
+    border-radius: 20px;
+    padding: 20px;
+    min-height: 205px;
+    text-decoration: none;
+    color: #FFFFFF;
+    transition: all 0.3s ease;
+}
+
+.edu-card:hover {
+    transform: translateY(-6px);
+    border-color: #45D6E8;
+    box-shadow: 0 8px 25px rgba(69, 214, 232, 0.18);
+}
+
+.logo-box {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.edu-card:hover .logo-box {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.logo-box img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.edu-card h3 {
+    font-size: 17px;
+    margin: 0 0 9px;
+    color: #FFFFFF;
+}
+
+.edu-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #B8C9D5;
+    margin: 0 0 18px;
+    flex-grow: 1;
+    text-align: justify;
+}
+
+.visit {
+    color: #45D6E8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 850px) {
+    .index-grid,
+    .edu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .edu-hero {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 550px) {
+    body { padding: 18px; }
+
+    .index-grid,
+    .edu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edu-hero {
+        padding: 32px 22px;
+        min-height: 290px;
+    }
+
+    .hero-subtitle { font-size: 18px; }
+    .index-button { min-height: 62px; }
+    .edu-heading { font-size: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== WEB DEVELOPMENT HEADER ===== -->
+
+<header class="edu-hero">
+    <div class="hero-content">
+        <div class="hero-label">WEBVERSE · DEVELOPMENT HUB</div>
+        <h1 class="hero-title">Web Development<br>& Programming</h1>
+        <div class="hero-line"><span></span></div>
+        <div class="hero-subtitle">Build, code and bring your ideas to life.</div>
+        <p class="hero-description">
+            Discover a collection of web development platforms, code repositories,
+            programming environments, domain tools and modern frameworks designed
+            to help you create, manage and deploy digital projects.
+            Explore the tools and technologies that power the web.
+        </p>
+    </div>
+</header>
+
+<!-- ===== CATEGORY INDEX ===== -->
+
+<section class="edu-index">
+
+    <h2 class="index-title">EXPLORE THE CATEGORIES</h2>
+
+    <p class="index-description">
+        Choose a field and start exploring.
+    </p>
+
+    <div class="index-grid">
+
+        <a href="#hosting" class="index-button">
+            <span class="index-icon">🌐</span>
+            <span class="index-text">Web Hosting</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#repositories" class="index-button">
+            <span class="index-icon">📦</span>
+            <span class="index-text">Repositories</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#editors" class="index-button">
+            <span class="index-icon">💻</span>
+            <span class="index-text">Code Editors</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#domains" class="index-button">
+            <span class="index-icon">🔗</span>
+            <span class="index-text">Domain Tools</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#frameworks" class="index-button">
+            <span class="index-icon">⚙️</span>
+            <span class="index-text">Frameworks</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+    </div>
+</section>
+
+<!-- ===== RESOURCES ===== -->
+
+<div id="education-content"></div>
+
+<script>
+const categories = [
+
+{
+title: "🌐 Web Hosting",
+id: "hosting",
+description: "Discover platforms and services for hosting websites, deploying web applications and managing online projects.",
+items: [
+["GitHub Pages","https://pages.github.com/","Host static websites directly from GitHub repositories."],
+["GitLab Pages","https://docs.gitlab.com/user/project/pages/","Publish static websites using GitLab projects and CI/CD."],
+["Cloudflare Pages","https://pages.cloudflare.com/","Deploy static sites and full-stack applications."],
+["Vercel","https://vercel.com/","Deploy frontend projects and modern web applications."],
+["Netlify","https://www.netlify.com/","Build, deploy and manage modern web projects."],
+["Render","https://render.com/","Host web services, databases and static sites."],
+["Railway","https://railway.com/","Deploy applications, databases and services."],
+["Fly.io","https://fly.io/","Run applications close to users around the world."],
+["Firebase Hosting","https://firebase.google.com/products/hosting","Host web applications and static content."],
+["AWS Amplify","https://aws.amazon.com/amplify/","Build and host full-stack web applications."],
+["Azure Static Web Apps","https://azure.microsoft.com/products/app-service/static","Host static web applications on Azure."],
+["Google Cloud Run","https://cloud.google.com/run","Run containerized web applications and services."],
+["DigitalOcean App Platform","https://www.digitalocean.com/products/app-platform","Deploy web applications and services."],
+["Heroku","https://www.heroku.com/","Cloud platform for deploying applications."],
+["Koyeb","https://www.koyeb.com/","Deploy applications on a global cloud platform."],
+["Surge","https://surge.sh/","Publish static websites with a simple deployment tool."],
+["Neocities","https://neocities.org/","Create and host personal websites."],
+["InfinityFree","https://www.infinityfree.com/","Free web hosting with PHP and MySQL support."],
+["AwardSpace","https://www.awardspace.com/","Web hosting platform with free and paid plans."],
+["Hostinger","https://www.hostinger.com/","Web hosting, cloud hosting and website services."]
+]
+},
+
+{
+title: "📦 Repositories",
+id: "repositories",
+description: "Explore platforms for storing source code, managing versions, sharing projects and collaborating with developers.",
+items: [
+["GitHub","https://github.com/","Host Git repositories and collaborate on software projects."],
+["GitLab","https://gitlab.com/","Manage source code, issues and development workflows."],
+["Bitbucket","https://bitbucket.org/","Git repository hosting and team collaboration."],
+["Codeberg","https://codeberg.org/","Community-driven Git hosting platform."],
+["SourceForge","https://sourceforge.net/","Host, manage and distribute software projects."],
+["SourceHut","https://sourcehut.org/","A collection of tools for software development."],
+["Gitea","https://about.gitea.com/","Lightweight self-hosted Git service."],
+["Forgejo","https://forgejo.org/","Community-driven, self-hostable software forge."],
+["Azure Repos","https://azure.microsoft.com/products/devops/repos","Git repositories and version control in Azure DevOps."],
+["Hugging Face Hub","https://huggingface.co/","Share and manage code, models and datasets."],
+["Launchpad","https://launchpad.net/","Collaborative platform for software development."],
+["Savannah","https://savannah.gnu.org/","Hosting for free software projects."],
+["Pagure","https://pagure.io/","Git-centered software collaboration platform."],
+["RhodeCode","https://rhodecode.com/","Source code management and repository collaboration."],
+["Gerrit Code Review","https://www.gerritcodereview.com/","Web-based code review and Git collaboration."],
+["GitBucket","https://gitbucket.github.io/","Open-source Git platform that can be self-hosted."],
+["Fossil SCM","https://fossil-scm.org/","Distributed version control and project management."],
+["Perforce Helix Core","https://www.perforce.com/products/helix-core","Version control for large development projects."],
+["Radicle","https://radicle.xyz/","Peer-to-peer code collaboration and Git repository network."],
+["OneDev","https://onedev.io/","Self-hosted Git repository and DevOps platform."]
+]
+},
+
+{
+title: "💻 Code Editors",
+id: "editors",
+description: "Find desktop and browser-based code editors, online IDEs and development environments for creating and testing software.",
+items: [
+["Visual Studio Code","https://code.visualstudio.com/","Source code editor with extensions and debugging."],
+["VS Code for the Web","https://vscode.dev/","Use a browser-based version of Visual Studio Code."],
+["GitHub Codespaces","https://github.com/features/codespaces","Cloud development environments connected to GitHub."],
+["Replit","https://replit.com/","Browser-based coding environment and project workspace."],
+["StackBlitz","https://stackblitz.com/","Instant online development environments for web projects."],
+["CodeSandbox","https://codesandbox.io/","Online editor and cloud development environment."],
+["CodePen","https://codepen.io/","Online playground for HTML, CSS and JavaScript."],
+["JSFiddle","https://jsfiddle.net/","Test and share HTML, CSS and JavaScript snippets."],
+["JSBin","https://jsbin.com/","Collaborative JavaScript, HTML and CSS playground."],
+["PlayCode","https://playcode.io/","Online editor for building web projects."],
+["W3Schools Tryit","https://www.w3schools.com/tryit/","Browser-based editor for experimenting with web code."],
+["OneCompiler","https://onecompiler.com/","Online compiler and editor for multiple languages."],
+["JDoodle","https://www.jdoodle.com/","Online code editor and compiler."],
+["OnlineGDB","https://www.onlinegdb.com/","Online compiler and debugging environment."],
+["Paiza.IO","https://paiza.io/","Browser-based code editor and execution environment."],
+["Gitpod","https://www.gitpod.io/","Cloud development environments for software projects."],
+["Eclipse Che","https://eclipse.dev/che/","Cloud-based developer workspace and IDE platform."],
+["Codeanywhere","https://codeanywhere.com/","Cloud IDE for developing projects from different devices."],
+["Zed","https://zed.dev/","Fast, modern code editor for collaborative development."],
+["Sublime Text","https://www.sublimetext.com/","Lightweight and customizable code editor."]
+]
+},
+
+{
+title: "🔗 Domain Tools",
+id: "domains",
+description: "Explore tools for checking domain information, DNS records, propagation, registration details and website security.",
+items: [
+["ICANN Lookup","https://lookup.icann.org/","Look up domain registration information using RDAP."],
+["RDAP.org","https://rdap.org/","Access registration data through the RDAP protocol."],
+["Who.is","https://who.is/","Look up domain registration and network information."],
+["DNSChecker","https://dnschecker.org/","Check DNS records and propagation from different locations."],
+["WhatsMyDNS","https://www.whatsmydns.net/","Check global DNS propagation for domain records."],
+["MXToolbox","https://mxtoolbox.com/","Check MX records, DNS configuration and email diagnostics."],
+["DNSViz","https://dnsviz.net/","Visualize and analyze DNS and DNSSEC configurations."],
+["IntoDNS","https://intodns.com/","Analyze DNS server configuration and common issues."],
+["Google Admin Toolbox Dig","https://toolbox.googleapps.com/apps/dig/","Inspect DNS records using Google's Dig tool."],
+["Google Public DNS","https://dns.google/","DNS lookup and public DNS service information."],
+["ViewDNS.info","https://viewdns.info/","Collection of DNS, IP and domain lookup utilities."],
+["DomainTools","https://www.domaintools.com/","Domain research and registration information tools."],
+["SecurityTrails","https://securitytrails.com/","Explore DNS history and domain infrastructure data."],
+["DNSdumpster","https://dnsdumpster.com/","Explore DNS records and domain infrastructure."],
+["SSL Labs","https://www.ssllabs.com/ssltest/","Test and analyze SSL/TLS website configurations."],
+["crt.sh","https://crt.sh/","Search publicly logged TLS certificates by domain."],
+["URLscan.io","https://urlscan.io/","Analyze and inspect how websites behave when visited."],
+["DNSlytics","https://dnslytics.com/","Domain, DNS and IP address research tools."],
+["Namecheap Domain Search","https://www.namecheap.com/domains/","Search for domain names and registration options."],
+["Cloudflare DNS","https://www.cloudflare.com/dns/","Explore Cloudflare's authoritative DNS services."]
+]
+},
+
+{
+title: "⚙️ Frameworks",
+id: "frameworks",
+description: "Discover libraries and frameworks for building modern frontend interfaces, backend services and full-stack web applications.",
+items: [
+["React","https://react.dev/","JavaScript library for building component-based interfaces."],
+["Vue.js","https://vuejs.org/","Progressive JavaScript framework for user interfaces."],
+["Angular","https://angular.dev/","Web application framework maintained by Google."],
+["Svelte","https://svelte.dev/","Framework for building efficient web interfaces."],
+["SolidJS","https://www.solidjs.com/","Reactive JavaScript library for user interfaces."],
+["Preact","https://preactjs.com/","Lightweight alternative compatible with much of React's ecosystem."],
+["Lit","https://lit.dev/","Library for creating fast and lightweight web components."],
+["Alpine.js","https://alpinejs.dev/","Lightweight JavaScript framework for adding interactivity to HTML."],
+["htmx","https://htmx.org/","Add dynamic interactions to HTML using attributes."],
+["Next.js","https://nextjs.org/","React framework for full-stack web applications."],
+["Nuxt","https://nuxt.com/","Full-stack framework built around Vue.js."],
+["Astro","https://astro.build/","Web framework designed for content-driven websites."],
+["SvelteKit","https://svelte.dev/docs/kit","Application framework built on top of Svelte."],
+["React Router","https://reactrouter.com/","Routing library and framework for React applications."],
+["Gatsby","https://www.gatsbyjs.com/","React-based framework for building websites."],
+["Express.js","https://expressjs.com/","Minimal and flexible Node.js web framework."],
+["NestJS","https://nestjs.com/","Framework for scalable Node.js server applications."],
+["Fastify","https://fastify.dev/","Web framework for efficient Node.js servers."],
+["Django","https://www.djangoproject.com/","High-level Python web framework."],
+["Flask","https://flask.palletsprojects.com/","Lightweight Python web application framework."]
+]
+}
+];
+
+/* ===== CREATE CARDS ===== */
+
+function createCard(item) {
+    const [name, url, description] = item;
+    const domain = new URL(url).hostname.replace(/^www\./, "");
+
+    return `
+        <a class="edu-card"
+           href="${url}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <div class="logo-box">
+                <img
+                    src="https://www.google.com/s2/favicons?domain=${domain}&sz=128"
+                    alt="${name} logo"
+                    loading="lazy">
+            </div>
+
+            <h3>${name}</h3>
+            <p>${description}</p>
+            <span class="visit">VISIT WEBSITE →</span>
+        </a>
+    `;
+}
+
+/* ===== CREATE CATEGORIES ===== */
+
+function createCategory(category) {
+    return `
+        <section class="edu-section fade-section" id="${category.id}">
+            <h2 class="edu-heading">${category.title}</h2>
+            <p class="edu-description">${category.description}</p>
+            <div class="edu-grid">
+                ${category.items.map(createCard).join("")}
+            </div>
+        </section>
+    `;
+}
+
+document.getElementById("education-content").innerHTML =
+    categories.map(createCategory).join("");
+
+/* ===== FADE-IN ON SCROLL ===== */
+
+const fadeObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                fadeObserver.unobserve(entry.target);
+            }
+        });
+    },
+    { threshold: 0.08 }
+);
+
+document.querySelectorAll(".fade-section").forEach(section => {
+    fadeObserver.observe(section);
+});
+</script>
+
+</body>
+</html>

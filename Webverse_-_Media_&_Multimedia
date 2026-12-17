@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media & Multimedia - Webverse</title>
+
+<style>
+/* ===== HERO ===== */
+
+.media-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #192D3B, #162B3B);
+    border-radius: 22px;
+    padding: 55px 45px;
+    margin-bottom: 42px;
+    min-height: 310px;
+    isolation: isolate;
+}
+
+#media-network {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    animation: fadeInUp 1s ease both;
+}
+
+.hero-label {
+    color: #45D6E8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero-title {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.05;
+    color: #FFFFFF;
+    margin: 0 0 18px;
+}
+
+.hero-subtitle {
+    font-size: 21px;
+    font-weight: 600;
+    color: #B8C9D5;
+    margin-bottom: 13px;
+}
+
+.hero-description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #D1DDE5;
+    max-width: 650px;
+}
+
+/* ===== CATEGORY INDEX ===== */
+
+.media-index {
+    margin-bottom: 65px;
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+.index-title {
+    color: #FFFFFF;
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 1px;
+    margin: 0 0 10px;
+}
+
+.index-description {
+    text-align: center;
+    color: #B8C9D5;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.index-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.index-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    min-height: 72px;
+    background: #29485B;
+    border: 1px solid rgba(69,214,232,0.2);
+    border-radius: 15px;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.index-button:hover {
+    transform: translateY(-5px);
+    background: #31576D;
+    border-color: #45D6E8;
+    box-shadow: 0 7px 22px rgba(69,214,232,0.18);
+}
+
+.index-icon {
+    font-size: 25px;
+}
+
+.index-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.index-arrow {
+    color: #45D6E8;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.index-button:hover .index-arrow {
+    transform: translateY(4px);
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-section {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+/* ===== GENERAL LAYOUT ===== */
+
+body {
+    margin: 0;
+    padding: 28px;
+    background: #162B3B;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.media-section {
+    margin-bottom: 55px;
+}
+
+.media-heading {
+    color: #45D6E8;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.media-description {
+    color: #B8C9D5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* ===== RESOURCE CARDS ===== */
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.media-card {
+    display: flex;
+    flex-direction: column;
+    background: #29485B;
+    border: 1px solid rgba(69, 214, 232, 0.18);
+    border-radius: 20px;
+    padding: 20px;
+    min-height: 205px;
+    text-decoration: none;
+    color: #FFFFFF;
+    transition: all 0.3s ease;
+}
+
+.media-card:hover {
+    transform: translateY(-6px);
+    border-color: #45D6E8;
+    box-shadow: 0 8px 25px rgba(69, 214, 232, 0.18);
+}
+
+.logo-box {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.media-card:hover .logo-box {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.logo-box img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.media-card h3 {
+    font-size: 17px;
+    margin: 0 0 9px;
+    color: #FFFFFF;
+}
+
+.media-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #B8C9D5;
+    margin: 0 0 18px;
+    flex-grow: 1;
+}
+
+.visit {
+    color: #45D6E8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 850px) {
+    .index-grid,
+    .media-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .media-hero {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 550px) {
+    body {
+        padding: 18px;
+    }
+
+    .index-grid,
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .media-heading {
+        font-size: 23px;
+    }
+
+    .media-hero {
+        padding: 32px 22px;
+        min-height: 290px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    .index-button {
+        min-height: 62px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== MEDIA HERO ===== -->
+
+<header class="media-hero">
+    <canvas id="media-network" aria-hidden="true"></canvas>
+
+    <div class="hero-content">
+        <div class="hero-label">WEBVERSE · CREATIVE HUB</div>
+
+        <h1 class="hero-title">Media & Multimedia</h1>
+
+        <div class="hero-subtitle">
+            Discover. Create. Imagine. Share.
+        </div>
+
+        <p class="hero-description">
+            Explore a collection of creative resources for photography,
+            video production, music, sound design and digital content creation.
+            From stock media libraries to powerful editing software and
+            animated visual assets, discover everything you need to bring
+            your creative ideas to life.
+        </p>
+    </div>
+</header>
+
+<!-- ===== CATEGORY INDEX ===== -->
+
+<section class="media-index">
+
+    <h2 class="index-title">EXPLORE THE CATEGORIES</h2>
+
+    <p class="index-description">
+        Choose a category and discover creative resources.
+    </p>
+
+    <div class="index-grid">
+
+        <a href="#stock-images" class="index-button">
+            <span class="index-icon">🖼️</span>
+            <span class="index-text">Stock Images</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#stock-videos" class="index-button">
+            <span class="index-icon">🎬</span>
+            <span class="index-text">Stock Videos</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#royalty-free-music" class="index-button">
+            <span class="index-icon">🎵</span>
+            <span class="index-text">Royalty Free Music</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#sound-effects" class="index-button">
+            <span class="index-icon">🔊</span>
+            <span class="index-text">Sound Effects</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#video-editors" class="index-button">
+            <span class="index-icon">🎞️</span>
+            <span class="index-text">Video Editors</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#audio-editors" class="index-button">
+            <span class="index-icon">🎧</span>
+            <span class="index-text">Audio Editors</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#emoji-gif-libraries" class="index-button">
+            <span class="index-icon">✨</span>
+            <span class="index-text">Emoji & GIF Libraries</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+    </div>
+</section>
+
+<!-- ===== RESOURCES ===== -->
+
+<div id="media-content"></div>
+
+<script>
+
+const categories = [
+
+{
+    id: "stock-images",
+    title: "🖼️ Stock Images",
+    description: "Discover high-quality stock photographs, illustrations and visual assets for websites, presentations, creative projects and digital content.",
+    items: [
+
+        ["Unsplash","https://unsplash.com/","Explore a large collection of high-quality photography. Free downloads under the Unsplash licence."],
+        ["Pexels","https://www.pexels.com/","Find free stock photos and images for personal and creative projects."],
+        ["Pixabay","https://pixabay.com/","Discover photographs, illustrations, vectors and other creative assets."],
+        ["Burst by Shopify","https://www.shopify.com/stock-photos","Free stock photography focused on businesses, products and creative projects."],
+        ["StockSnap","https://stocksnap.io/","Browse a collection of free stock photographs."],
+        ["Kaboompics","https://kaboompics.com/","Find lifestyle, interior design, fashion and photography resources."],
+        ["Gratisography","https://gratisography.com/","Discover unusual, creative and distinctive stock photographs."],
+        ["Picjumbo","https://picjumbo.com/","Explore free stock photography for websites, blogs and designs."],
+        ["ISO Republic","https://isorepublic.com/","Find free stock photographs and videos for creative projects."],
+        ["Life of Pix","https://www.lifeofpix.com/","Browse artistic, high-resolution photography."],
+        ["Negative Space","https://negativespace.co/","Discover minimalist stock photography for creative layouts."],
+        ["Rawpixel","https://www.rawpixel.com/","Explore photographs, illustrations, vectors and design resources. Free and premium content."],
+        ["Freepik","https://www.freepik.com/","Find stock photos, illustrations, vectors and graphic design assets. Free content has licensing conditions."],
+        ["Adobe Stock Free","https://stock.adobe.com/free","Explore a selection of free stock photographs, vectors and other creative assets."],
+        ["Openverse","https://openverse.org/","Search openly licensed images from different online collections. Check each item's licence."],
+        ["Wikimedia Commons","https://commons.wikimedia.org/","Access a large media collection with licences and public-domain files."],
+        ["Smithsonian Open Access","https://www.si.edu/openaccess","Discover open-access images and digital collections from the Smithsonian Institution."],
+        ["The Met Collection","https://www.metmuseum.org/art/collection","Explore artworks and images from The Metropolitan Museum of Art."],
+        ["NASA Image Library","https://images.nasa.gov/","Discover photographs of space, planets, missions and scientific discoveries."],
+        ["Library of Congress","https://www.loc.gov/free-to-use/","Explore historical photographs, illustrations and other free-to-use collections."]
+    ]
+},
+
+{
+    id: "stock-videos",
+    title: "🎬 Stock Videos",
+    description: "Find stock footage, cinematic clips, nature videos, animations and visual material for video editing and multimedia projects.",
+    items: [
+
+        ["Pexels Videos","https://www.pexels.com/videos/","Download free stock video clips for creative projects."],
+        ["Pixabay Videos","https://pixabay.com/videos/","Explore free stock footage, animations and video backgrounds."],
+        ["Mixkit","https://mixkit.co/free-stock-video/","Discover free stock video clips and creative video templates."],
+        ["Coverr","https://coverr.co/","Find stock videos for websites, presentations and digital projects."],
+        ["Videezy","https://www.videezy.com/","Explore stock footage, motion backgrounds and video effects. Free downloads may require attribution."],
+        ["Vecteezy","https://www.vecteezy.com/free-videos","Browse free and premium stock footage and video backgrounds."],
+        ["Motion Places","https://www.motionplaces.com/","Discover travel footage and cinematic videos from locations around the world."],
+        ["Dareful","https://dareful.com/","Find free 4K stock footage for creative projects."],
+        ["Life of Vids","https://www.lifeofvids.com/","Explore a curated collection of free stock videos."],
+        ["NASA Videos","https://images.nasa.gov/","Discover official NASA footage of space missions, Earth and scientific events."],
+        ["Internet Archive","https://archive.org/details/movies","Explore historical films, videos and audiovisual archives. Rights vary by item."],
+        ["Wikimedia Commons Videos","https://commons.wikimedia.org/wiki/Category:Videos","Find openly licensed and public-domain video files."],
+        ["Canva Videos","https://www.canva.com/videos/","Discover video clips and templates for creative designs. Some assets require Pro."],
+        ["Adobe Stock Videos","https://stock.adobe.com/video","Explore professional stock footage and video templates."],
+        ["MotionElements","https://www.motionelements.com/","Find stock footage, motion graphics and video templates. Free and paid resources."],
+        ["Storyblocks","https://www.storyblocks.com/","Explore a subscription library of stock videos and motion graphics."],
+        ["Envato Elements","https://elements.envato.com/","Discover stock videos, templates, music and other creative assets."],
+        ["Artgrid","https://artgrid.io/","Explore cinematic stock footage for professional video projects."],
+        ["Pond5","https://www.pond5.com/","Search a marketplace of stock footage, music and sound effects."],
+        ["Shutterstock Video","https://www.shutterstock.com/video","Discover professional stock video clips and footage."]
+    ]
+},
+
+{
+    id: "royalty-free-music",
+    title: "🎵 Royalty Free Music",
+    description: "Discover background music, instrumental tracks and soundtracks for videos, presentations, podcasts and creative projects. Always check the licence of each track.",
+    items: [
+
+        ["YouTube Audio Library","https://www.youtube.com/audiolibrary","Find music and sound effects inside YouTube Studio. Some tracks require attribution."],
+        ["Pixabay Music","https://pixabay.com/music/","Explore free music tracks for videos and creative projects."],
+        ["Mixkit Music","https://mixkit.co/free-stock-music/","Discover free background music across different genres and moods."],
+        ["Incompetech","https://incompetech.com/music/","Find music by Kevin MacLeod. Free use is available with attribution under its conditions."],
+        ["Free Music Archive","https://freemusicarchive.org/","Explore independent music released under different licences. Check each track."],
+        ["ccMixter","https://ccmixter.org/","Discover Creative Commons music, remixes and samples."],
+        ["Jamendo","https://www.jamendo.com/","Explore independent music and licensing options for creative projects."],
+        ["Musopen","https://musopen.org/","Discover classical music recordings, sheet music and educational resources."],
+        ["Bensound","https://www.bensound.com/","Find background music for videos and presentations. Free and paid licences."],
+        ["Uppbeat","https://uppbeat.io/","Explore music and sound effects for content creators. Free and premium plans."],
+        ["NCS","https://ncs.io/","Discover electronic music for independent creators. Follow the credit and usage requirements."],
+        ["StreamBeats","https://www.streambeats.com/","Find music created for streamers and online content creators."],
+        ["Chosic","https://www.chosic.com/free-music/","Search free music by genre, mood and Creative Commons licence."],
+        ["Audionautix","https://audionautix.com/","Explore music by genre and mood. Check attribution requirements."],
+        ["Purple Planet Music","https://www.purple-planet.com/","Find background music for videos, podcasts and other projects."],
+        ["FreePD","https://freepd.com/","Discover music released into the public domain."],
+        ["Silverman Sound Studios","https://www.silvermansound.com/","Explore royalty-free music and soundtracks. Check the licence conditions."],
+        ["TeknoAXE","https://teknoaxe.com/","Discover electronic, cinematic and background music."],
+        ["TuneTank","https://tunetank.com/","Find music tracks and sound effects. Free and premium options."],
+        ["Epidemic Sound","https://www.epidemicsound.com/","Explore a professional music and sound effects subscription library."]
+    ]
+},
+
+{
+    id: "sound-effects",
+    title: "🔊 Sound Effects",
+    description: "Explore sound libraries containing ambient recordings, transitions, Foley, cinematic effects, interface sounds and audio samples.",
+    items: [
+
+        ["Freesound","https://freesound.org/","Explore a large community library of audio recordings. Licences vary by individual sound."],
+        ["Pixabay Sound Effects","https://pixabay.com/sound-effects/","Find free sound effects for videos, games and multimedia projects."],
+        ["Mixkit Sound Effects","https://mixkit.co/free-sound-effects/","Discover free sound effects for transitions, videos and creative content."],
+        ["ZapSplat","https://www.zapsplat.com/","Browse a large collection of sound effects. Free downloads have attribution requirements."],
+        ["YouTube Audio Library","https://www.youtube.com/audiolibrary","Find sound effects for videos through YouTube Studio."],
+        ["BBC Sound Effects","https://sound-effects.bbcrewind.co.uk/","Explore recordings from the BBC archive. Check its personal and educational use conditions."],
+        ["Sonniss","https://sonniss.com/","Discover professional sound effects and annual game audio collections."],
+        ["99Sounds","https://99sounds.org/","Download curated sound effect packs for creative projects."],
+        ["SoundBible","https://soundbible.com/","Find sound clips and effects with individual licence information."],
+        ["SoundJay","https://www.soundjay.com/","Explore everyday sounds, ambience and audio effects."],
+        ["Orange Free Sounds","https://orangefreesounds.com/","Discover sound effects, music loops and audio recordings."],
+        ["FreeSFX","https://www.freesfx.co.uk/","Browse sound effects and music for multimedia projects. Check attribution requirements."],
+        ["Adobe Sound Effects","https://www.adobe.com/products/audition/offers/AdobeAuditionDLCSFX.html","Explore Adobe's sound effects resources for audio and video projects."],
+        ["Kenney Audio","https://kenney.nl/assets/category:Audio","Find sound assets and audio packs for games and creative projects."],
+        ["OpenGameArt Audio","https://opengameart.org/art-search-advanced?field_art_type_tid=12","Discover music and sound effects for games. Check each asset's licence."],
+        ["itch.io Audio","https://itch.io/game-assets/tag-audio","Explore downloadable audio assets and sound packs for games."],
+        ["Soundly","https://getsoundly.com/","Browse and organise sound effects with a free and paid offering."],
+        ["BOOM Library","https://www.boomlibrary.com/","Explore professional sound effects and selected free audio resources."],
+        ["Free To Use Sounds","https://freetousesounds.com/","Discover field recordings and environmental sounds."],
+        ["Sound Effect Lab","https://soundeffect-lab.info/","Explore a collection of sound effects and audio resources."]
+    ]
+},
+
+{
+    id: "video-editors",
+    title: "🎞️ Video Editors",
+    description: "Discover video editing software and online tools for cutting clips, adding effects, creating transitions, editing audio and producing videos.",
+    items: [
+
+        ["DaVinci Resolve","https://www.blackmagicdesign.com/products/davinciresolve","Professional video editing, colour correction, visual effects and audio post-production. Free version available."],
+        ["Clipchamp","https://clipchamp.com/","Edit videos online with templates, transitions, text and audio tools."],
+        ["CapCut","https://www.capcut.com/","Create and edit videos with effects, transitions and creative tools. Some features require Pro."],
+        ["Shotcut","https://www.shotcut.org/","Free, open-source video editor for Windows, macOS and Linux."],
+        ["Kdenlive","https://kdenlive.org/","Open-source video editor with multitrack editing and creative effects."],
+        ["OpenShot","https://www.openshot.org/","Free and open-source video editor designed to be easy to learn."],
+        ["Blender","https://www.blender.org/","Create 3D graphics, animations, visual effects and video edits."],
+        ["iMovie","https://www.apple.com/imovie/","Apple's video editing application for creating movies and trailers."],
+        ["Adobe Express","https://www.adobe.com/express/feature/video/editor","Edit videos online with templates, text, effects and creative assets."],
+        ["Canva Video Editor","https://www.canva.com/video-editor/","Create videos using templates, graphics, transitions and audio."],
+        ["VSDC Free Video Editor","https://www.videosoftdev.com/","Explore a Windows video editor with effects and editing tools."],
+        ["Lightworks","https://lwks.com/","Professional video editing software with a free offering and paid plans."],
+        ["Avidemux","https://avidemux.sourceforge.net/","Perform simple video cutting, filtering and encoding tasks."],
+        ["LosslessCut","https://github.com/mifi/lossless-cut","Trim and join video and audio files without re-encoding in many cases."],
+        ["Flowblade","https://jliljebl.github.io/flowblade/","Free, open-source multitrack video editor for Linux."],
+        ["Pitivi","https://www.pitivi.org/","Open-source video editor designed for Linux desktops."],
+        ["Natron","https://natrongithub.github.io/","Create visual effects and compositing for video projects."],
+        ["VEED","https://www.veed.io/","Edit videos online with subtitles, effects and collaboration tools."],
+        ["Kapwing","https://www.kapwing.com/","Create and edit videos online using templates and creative tools."],
+        ["Wondershare Filmora","https://filmora.wondershare.com/","Explore video editing software with effects, transitions and templates."]
+    ]
+},
+
+{
+    id: "audio-editors",
+    title: "🎧 Audio Editors",
+    description: "Explore audio editing applications and digital audio workstations for recording, mixing, trimming, mastering and producing sound.",
+    items: [
+
+        ["Audacity","https://www.audacityteam.org/","Free, open-source software for recording and editing audio."],
+        ["Ocenaudio","https://www.ocenaudio.com/","Easy-to-use audio editor for analysing and editing sound files."],
+        ["Ardour","https://ardour.org/","Digital audio workstation for recording, editing and mixing music."],
+        ["GarageBand","https://www.apple.com/mac/garageband/","Apple application for recording music, creating beats and editing audio."],
+        ["BandLab","https://www.bandlab.com/","Create, record and collaborate on music using online tools."],
+        ["Soundtrap","https://www.soundtrap.com/","Online music studio for recording, editing and collaboration."],
+        ["REAPER","https://www.reaper.fm/","Digital audio workstation for recording, editing and mixing. Paid licence after evaluation."],
+        ["WavePad","https://www.nch.com.au/wavepad/","Audio editing software with tools for recording and sound processing."],
+        ["TwistedWave","https://twistedwave.com/","Online and desktop audio editor for recording and editing sound."],
+        ["Wavosaur","https://www.wavosaur.com/","Free audio editor for recording, processing and editing sound files."],
+        ["Tenacity","https://tenacityaudio.org/","Open-source audio editor for recording and editing sound."],
+        ["LMMS","https://lmms.io/","Free digital audio workstation for creating music and electronic beats."],
+        ["Cakewalk Sonar","https://www.cakewalk.com/","Digital audio workstation for music recording, production and mixing."],
+        ["Pro Tools Intro","https://www.avid.com/pro-tools/intro","Explore an introductory version of the Pro Tools audio production environment."],
+        ["Ableton Live","https://www.ableton.com/","Digital audio workstation for music production and live performance."],
+        ["FL Studio","https://www.image-line.com/","Music production software for composing, recording and mixing."],
+        ["Logic Pro","https://www.apple.com/logic-pro/","Professional music production and audio editing software from Apple."],
+        ["Adobe Audition","https://www.adobe.com/products/audition.html","Professional audio workstation for recording, mixing and sound restoration."],
+        ["Soundation","https://soundation.com/","Create music and edit audio using an online digital audio workstation."],
+        ["AudioMass","https://audiomass.co/","Free browser-based audio editor for trimming, processing and editing sound."]
+    ]
+},
+
+{
+    id: "emoji-gif-libraries",
+    title: "✨ Emoji & GIF Libraries",
+    description: "Discover emoji collections, animated GIFs, stickers, icons and visual elements for messages, presentations, websites and creative designs.",
+    items: [
+
+        ["GIPHY","https://giphy.com/","Search and discover animated GIFs, stickers and short animations."],
+        ["Tenor","https://tenor.com/","Explore animated GIFs and reactions for digital conversations."],
+        ["Emojipedia","https://emojipedia.org/","Discover emoji meanings, designs, platform appearances and updates."],
+        ["OpenMoji","https://openmoji.org/","Explore an open-source emoji collection with downloadable graphics."],
+        ["Twemoji","https://github.com/jdecked/twemoji","Access an open-source emoji artwork collection."],
+        ["Google Noto Emoji","https://fonts.google.com/noto/specimen/Noto+Color+Emoji","Explore Google's emoji font collection."],
+        ["Microsoft Fluent Emoji","https://github.com/microsoft/fluentui-emoji","Discover Microsoft's open emoji artwork collection."],
+        ["Emoji Kitchen","https://emojikitchen.dev/","Experiment with creative emoji combinations."],
+        ["LottieFiles","https://lottiefiles.com/","Discover animated illustrations and lightweight motion graphics."],
+        ["Icons8 Animated Icons","https://icons8.com/animated-icons","Explore animated icons and visual assets for digital projects."],
+        ["Lordicon","https://lordicon.com/","Find animated icons for websites, applications and presentations."],
+        ["SVG Repo","https://www.svgrepo.com/","Browse SVG icons and illustrations for digital designs."],
+        ["Wikimedia Commons GIFs","https://commons.wikimedia.org/wiki/Category:Animated_GIF","Explore animated GIF files with individual licensing information."],
+        ["Canva Elements","https://www.canva.com/elements/","Find stickers, graphics, illustrations and animated design elements."],
+        ["Pixabay GIFs","https://pixabay.com/gifs/","Discover animated GIFs and visual assets."],
+        ["EZGIF","https://ezgif.com/","Create, edit, resize, crop and convert animated GIF files."],
+        ["Kapwing GIF Maker","https://www.kapwing.com/tools/make/gif","Create GIFs from videos and other visual content."],
+        ["Imgur","https://imgur.com/","Discover and share GIFs, images and visual content."],
+        ["GIFER","https://gifer.com/","Browse animated GIFs organised into different categories."],
+        ["Make a GIF","https://makeagif.com/","Create animated GIFs from images and video clips."]
+    ]
+}
+
+];
+
+/* ===== CREATE RESOURCE CARDS ===== */
+
+function createCard(item) {
+    const [name, url, description] = item;
+    const domain = new URL(url).hostname.replace(/^www\./, "");
+
+    return `
+        <a class="media-card"
+           href="${url}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <div class="logo-box">
+                <img
+                    src="https://www.google.com/s2/favicons?domain=${domain}&sz=128"
+                    alt="${name} logo"
+                    loading="lazy">
+            </div>
+
+            <h3>${name}</h3>
+            <p>${description}</p>
+            <span class="visit">VISIT WEBSITE →</span>
+
+        </a>
+    `;
+}
+
+/* ===== CREATE CATEGORIES ===== */
+
+function createCategory(category) {
+
+    return `
+        <section class="media-section fade-section" id="${category.id}">
+
+            <h2 class="media-heading">${category.title}</h2>
+
+            <p class="media-description">
+                ${category.description}
+            </p>
+
+            <div class="media-grid">
+                ${category.items.map(createCard).join("")}
+            </div>
+
+        </section>
+    `;
+}
+
+document.getElementById("media-content").innerHTML =
+    categories.map(createCategory).join("");
+
+/* ===== FADE-IN ON SCROLL ===== */
+
+const fadeObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                fadeObserver.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.08
+    }
+);
+
+document.querySelectorAll(".fade-section").forEach(section => {
+    fadeObserver.observe(section);
+});
+
+/* ===== ANIMATED MEDIA NETWORK ===== */
+
+const canvas = document.getElementById("media-network");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationFrame;
+
+function resizeNetwork() {
+
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    particles = [];
+
+    const amount = Math.max(25, Math.floor(rect.width / 14));
+
+    for (let i = 0; i < amount; i++) {
+
+        particles.push({
+            x: Math.random() * rect.width,
+            y: Math.random() * rect.height,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22,
+            radius: Math.random() * 1.8 + 1
+        });
+    }
+}
+
+function drawNetwork() {
+
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach((p, i) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+
+        ctx.fillStyle = "#45D6E8";
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = "#45D6E8";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        for (let j = i + 1; j < particles.length; j++) {
+
+            const other = particles[j];
+
+            const dx = p.x - other.x;
+            const dy = p.y - other.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 125) {
+
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(other.x, other.y);
+
+                ctx.strokeStyle =
+                    `rgba(69, 214, 232, ${0.22 * (1 - distance / 125)})`;
+
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+            }
+        }
+    });
+
+    animationFrame = requestAnimationFrame(drawNetwork);
+}
+
+const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+resizeNetwork();
+
+if (!reduceMotion) {
+    drawNetwork();
+}
+
+window.addEventListener("resize", resizeNetwork);
+
+</script>
+
+</body>
+</html>

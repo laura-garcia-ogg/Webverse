@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education - Webverse</title>
+
+<style>
+
+/* ===== EDUCATION HERO ===== */
+
+.edu-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #192D3B, #162B3B);
+    border-radius: 22px;
+    padding: 55px 45px;
+    margin-bottom: 42px;
+    min-height: 310px;
+    isolation: isolate;
+}
+
+#knowledge-network {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    animation: fadeInUp 1s ease both;
+}
+
+.hero-label {
+    color: #45D6E8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero-title {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.05;
+    color: #FFFFFF;
+    margin: 0 0 18px;
+}
+
+.hero-subtitle {
+    font-size: 21px;
+    font-weight: 600;
+    color: #B8C9D5;
+    margin-bottom: 13px;
+}
+
+.hero-description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #D1DDE5;
+    max-width: 650px;
+}
+
+/* ===== CATEGORY INDEX ===== */
+
+.edu-index {
+    margin-bottom: 65px;
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+.index-title {
+    color: #FFFFFF;
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 1px;
+    margin: 0 0 10px;
+}
+
+.index-description {
+    text-align: center;
+    color: #B8C9D5;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.index-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.index-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    min-height: 72px;
+    background: #29485B;
+    border: 1px solid rgba(69,214,232,0.2);
+    border-radius: 15px;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.index-button:hover {
+    transform: translateY(-5px);
+    background: #31576D;
+    border-color: #45D6E8;
+    box-shadow: 0 7px 22px rgba(69,214,232,0.18);
+}
+
+.index-icon {
+    font-size: 25px;
+}
+
+.index-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.index-arrow {
+    color: #45D6E8;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.index-button:hover .index-arrow {
+    transform: translateY(4px);
+}
+
+/* ===== FADE IN ANIMATIONS ===== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-section {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 850px) {
+    .index-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .edu-hero {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 550px) {
+    .index-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edu-hero {
+        padding: 32px 22px;
+        min-height: 290px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    .index-button {
+        min-height: 62px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+body {
+    margin: 0;
+    padding: 28px;
+    background: #162B3B;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.edu-section {
+    margin-bottom: 55px;
+}
+
+.edu-heading {
+    color: #45D6E8;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.edu-description {
+    color: #B8C9D5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.edu-card {
+    display: flex;
+    flex-direction: column;
+    background: #29485B;
+    border: 1px solid rgba(69, 214, 232, 0.18);
+    border-radius: 20px;
+    padding: 20px;
+    min-height: 205px;
+    text-decoration: none;
+    color: #FFFFFF;
+    transition: all 0.3s ease;
+}
+
+.edu-card:hover {
+    transform: translateY(-6px);
+    border-color: #45D6E8;
+    box-shadow: 0 8px 25px rgba(69, 214, 232, 0.18);
+}
+
+.logo-box {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.edu-card:hover .logo-box {
+    transform: scale(1.08) rotate(-3deg);
+}
+
+.logo-box img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.edu-card h3 {
+    font-size: 17px;
+    margin: 0 0 9px;
+    color: #FFFFFF;
+}
+
+.edu-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #B8C9D5;
+    margin: 0 0 18px;
+    flex-grow: 1;
+}
+
+.visit {
+    color: #45D6E8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.7px;
+}
+
+@media (max-width: 850px) {
+    .edu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    body {
+        padding: 18px;
+    }
+
+    .edu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edu-heading {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- ===== EDUCATION HEADER ===== -->
+<header class="edu-hero">
+    <canvas id="knowledge-network" aria-hidden="true"></canvas>
+    <div class="hero-content">
+        <div class="hero-label">WEBVERSE · LEARNING HUB</div>
+        <h1 class="hero-title">Education</h1>
+        <div class="hero-subtitle">Learn something new. Explore the world of knowledge.</div>
+        <p class="hero-description">Discover a collection of educational websites, online courses, digital libraries and interactive tools designed to help you learn, experiment and expand your knowledge. From mathematics and science to languages and computer science, there's always something new to explore.</p>
+    </div>
+</header>
+
+<!-- ===== CATEGORY INDEX ===== -->
+
+<section class="edu-index">
+
+    <h2 class="index-title">
+        EXPLORE THE CATEGORIES
+    </h2>
+
+    <p class="index-description">
+        Choose a field and start exploring.
+    </p>
+
+    <div class="index-grid">
+
+        <a href="#courses" class="index-button">
+            <span class="index-icon">📚</span>
+            <span class="index-text">Courses</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#languages" class="index-button">
+            <span class="index-icon">🌍</span>
+            <span class="index-text">Languages</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#digital-libraries" class="index-button">
+            <span class="index-icon">📖</span>
+            <span class="index-text">Digital Libraries</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#maths" class="index-button">
+            <span class="index-icon">➗</span>
+            <span class="index-text">Maths</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#science" class="index-button">
+            <span class="index-icon">🧪</span>
+            <span class="index-text">Science</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#physics-astronomy" class="index-button">
+            <span class="index-icon">🔭</span>
+            <span class="index-text">Physics & Astronomy</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#computer-science" class="index-button">
+            <span class="index-icon">💻</span>
+            <span class="index-text">Computer Science</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#interactive-simulators" class="index-button">
+            <span class="index-icon">🧩</span>
+            <span class="index-text">Interactive Simulators</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+        <a href="#dictionaries-translators" class="index-button">
+            <span class="index-icon">📘</span>
+            <span class="index-text">Dictionaries & Translators</span>
+            <span class="index-arrow">↓</span>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ===== EDUCATION RESOURCES ===== -->
+
+<div id="education-content"></div>
+
+<script>
+const categories = [
+
+{
+title: "📚 Courses",
+description: "Explore online courses, university lectures and structured learning platforms across a wide range of subjects.",
+items: [
+["Khan Academy","https://www.khanacademy.org/","Free lessons and exercises in maths, science, computing and more."],
+["MIT OpenCourseWare","https://ocw.mit.edu/","Free access to course materials from Massachusetts Institute of Technology."],
+["OpenLearn","https://www.open.edu/openlearn/","Free courses and educational resources from The Open University."],
+["edX","https://www.edx.org/","Online courses from universities and institutions around the world. Free access varies by course."],
+["Coursera","https://www.coursera.org/","Online courses and professional learning from universities and companies. Free access is limited on many courses."],
+["FutureLearn","https://www.futurelearn.com/","Online courses covering subjects from science to business and technology."],
+["Alison","https://alison.com/","A large catalogue of free online courses, with optional paid certificates."],
+["Saylor Academy","https://www.saylor.org/","Free self-paced courses in academic and professional subjects."],
+["Harvard Online","https://pll.harvard.edu/catalog/free","Explore free online courses offered by Harvard University."],
+["Stanford Online","https://online.stanford.edu/","Online courses and educational resources from Stanford University."],
+["Open Yale Courses","https://oyc.yale.edu/","Free introductory courses and lectures from Yale University."],
+["OpenStax","https://openstax.org/","Free, openly licensed textbooks for school and university subjects."],
+["freeCodeCamp","https://www.freecodecamp.org/","Free interactive courses and projects in programming and web development."],
+["The Odin Project","https://www.theodinproject.com/","A free open-source curriculum focused on full-stack web development."],
+["Codecademy","https://www.codecademy.com/","Interactive programming courses with a selection of free lessons."],
+["Google Skillshop","https://skillshop.withgoogle.com/","Free online training for Google products and digital skills."],
+["IBM SkillsBuild","https://skillsbuild.org/","Free learning resources in technology, computing and professional skills."],
+["Cisco Skills for All","https://skillsforall.com/","Free courses and practical learning resources in networking and cybersecurity."],
+["Microsoft Learn","https://learn.microsoft.com/","Free technical learning paths for Microsoft technologies and products."],
+["OpenLearn Create","https://www.open.edu/openlearncreate/","Open educational courses and learning resources from The Open University."]
+]
+},
+
+{
+title: "🌍 Languages",
+description: "Learn and practise foreign languages through interactive lessons, listening activities and vocabulary tools.",
+items: [
+["Duolingo","https://www.duolingo.com/","Learn languages through short interactive lessons and daily practice."],
+["Memrise","https://www.memrise.com/","Practise vocabulary and expressions with videos and interactive exercises."],
+["Busuu","https://www.busuu.com/","Language-learning platform with lessons and community features. Some content requires a subscription."],
+["BBC Learning English","https://www.bbc.co.uk/learningenglish","Free English lessons, vocabulary, grammar and listening activities."],
+["British Council LearnEnglish","https://learnenglish.britishcouncil.org/","English learning resources, grammar activities and listening practice."],
+["Cambridge English","https://www.cambridgeenglish.org/learning-english/","Free English learning activities and practice materials."],
+["VOA Learning English","https://learningenglish.voanews.com/","Improve English through simplified news, audio and video."],
+["Deutsche Welle","https://learngerman.dw.com/","Free German courses and interactive language-learning materials."],
+["TV5MONDE Apprendre","https://apprendre.tv5monde.com/","Learn French with videos, listening exercises and interactive activities."],
+["RFI Savoirs","https://savoirs.rfi.fr/","French language resources, audio exercises and educational content."],
+["Instituto Cervantes","https://www.cervantes.es/","Spanish language resources and information from the Instituto Cervantes."],
+["Goethe-Institut","https://www.goethe.de/","German language exercises, learning resources and cultural materials."],
+["Instituto Camões","https://www.instituto-camoes.pt/","Portuguese language and cultural learning resources."],
+["Minato","https://minato-jf.jp/","Japanese language courses and online learning activities from the Japan Foundation."],
+["NHK Easy Japanese","https://www.nhk.or.jp/lesson/","Japanese language lessons with audio and practical expressions."],
+["AnkiWeb","https://ankiweb.net/","Flashcard platform for memorising vocabulary and other study material."],
+["Language Transfer","https://www.languagetransfer.org/","Free audio-based language courses for learning through guided explanations."],
+["Clozemaster","https://www.clozemaster.com/","Practise vocabulary and grammar by completing sentences in different languages."],
+["LyricsTraining","https://lyricstraining.com/","Practise listening skills and vocabulary through music videos."],
+["50Languages","https://www.50languages.com/","Free vocabulary and basic phrase lessons in many language combinations."]
+]
+},
+
+{
+title: "📖 Digital Libraries",
+description: "Discover online collections of books, academic publications, historical documents, photographs and open educational materials.",
+items: [
+["Project Gutenberg","https://www.gutenberg.org/","Access thousands of free public-domain ebooks."],
+["Internet Archive","https://archive.org/","Explore a large digital collection of books, films, music, websites and historical material."],
+["Open Library","https://openlibrary.org/","An online catalogue aiming to create a web page for every published book."],
+["Europeana","https://www.europeana.eu/","Explore digitised cultural heritage from museums, libraries and archives across Europe."],
+["HathiTrust","https://www.hathitrust.org/","Search a large digital library of books and documents from research institutions."],
+["Digital Public Library of America","https://dp.la/","Discover photographs, manuscripts, books and historical collections from American libraries."],
+["Google Books","https://books.google.com/","Search and preview books from a large digital catalogue."],
+["Directory of Open Access Books","https://www.doabooks.org/","Find peer-reviewed open-access academic books."],
+["DOAJ","https://doaj.org/","Discover open-access academic journals from around the world."],
+["PubMed Central","https://pmc.ncbi.nlm.nih.gov/","Access a free archive of biomedical and life sciences journal literature."],
+["arXiv","https://arxiv.org/","Explore open research papers in physics, mathematics, computer science and related fields."],
+["Zenodo","https://zenodo.org/","Discover and access research publications, datasets and scientific outputs."],
+["CORE","https://core.ac.uk/","Search open-access research papers and academic publications."],
+["Wikimedia Commons","https://commons.wikimedia.org/","Explore freely licensed images, audio, video and other media files."],
+["Wikisource","https://wikisource.org/","Read free source texts and documents in multiple languages."],
+["Biblioteca Virtual Miguel de Cervantes","https://www.cervantesvirtual.com/","Explore Spanish-language literature, historical texts and cultural collections."],
+["Biblioteca Digital Hispánica","https://bdh.bne.es/","Access digitised books, manuscripts, maps and photographs from Spain's National Library."],
+["Gallica","https://gallica.bnf.fr/","Explore digitised books, newspapers, manuscripts, maps and images from the French National Library."],
+["World History Encyclopedia","https://www.worldhistory.org/","Explore articles, maps and visual resources about world history."],
+["NASA Image and Video Library","https://images.nasa.gov/","Search NASA's collection of space photographs, videos and audio."]
+]
+},
+
+{
+title: "➗ Maths",
+description: "Find calculators, interactive graphing tools, mathematical exercises and resources for studying mathematics.",
+items: [
+["Desmos","https://www.desmos.com/","Explore interactive graphing calculators and mathematical activities."],
+["GeoGebra","https://www.geogebra.org/","Use interactive tools for geometry, algebra, graphing and statistics."],
+["Wolfram Alpha","https://www.wolframalpha.com/","Compute mathematical expressions and explore step-by-step information with available features."],
+["Symbolab","https://www.symbolab.com/","Solve and explore mathematical problems with an online calculator."],
+["Mathway","https://www.mathway.com/","Calculate answers to algebra, calculus, statistics and other maths problems."],
+["Math is Fun","https://www.mathsisfun.com/","Explore clear explanations, puzzles and activities covering many maths topics."],
+["NRICH Maths","https://nrich.maths.org/","Discover mathematical problems, investigations and interactive activities."],
+["Paul's Online Math Notes","https://tutorial.math.lamar.edu/","Access notes, examples and practice problems in algebra and calculus."],
+["CK-12","https://www.ck12.org/","Explore free digital maths textbooks, lessons and interactive exercises."],
+["OpenStax Mathematics","https://openstax.org/subjects/math","Access free mathematics textbooks and learning materials."],
+["Purplemath","https://www.purplemath.com/","Find algebra explanations, examples and practice resources."],
+["Mathigon","https://mathigon.org/","Explore interactive mathematical activities and visual explanations."],
+["NRICH Primary","https://nrich.maths.org/primary","Find problem-solving activities and mathematical challenges for younger learners."],
+["Transum","https://www.transum.org/","Use interactive mathematics activities, puzzles and exercises."],
+["Math Learning Center","https://www.mathlearningcenter.org/","Explore free virtual maths manipulatives and learning apps."],
+["Omni Calculator","https://www.omnicalculator.com/","Use a large collection of online calculators for mathematical and everyday problems."],
+["Calculator.net","https://www.calculator.net/","Access calculators for percentages, fractions, statistics and many other topics."],
+["Matrix Calculator","https://matrixcalc.org/","Calculate matrix operations and explore linear algebra tools."],
+["MathsBot","https://mathsbot.com/","Use interactive maths tools, generators and classroom resources."],
+["Cymath","https://www.cymath.com/","Solve algebra and calculus problems using an online mathematics tool."]
+]
+},
+
+{
+title: "🧪 Science",
+description: "Explore biology, chemistry, environmental science and general scientific resources from educational institutions and research organisations.",
+items: [
+["Khan Academy Science","https://www.khanacademy.org/science","Study biology, chemistry, physics and other science topics."],
+["CK-12 Science","https://www.ck12.org/student/","Explore free science lessons, textbooks and interactive resources."],
+["OpenStax Science","https://openstax.org/subjects/science","Access free science textbooks and academic materials."],
+["HHMI BioInteractive","https://www.biointeractive.org/","Explore biology resources, videos, animations and interactive activities."],
+["LabXchange","https://www.labxchange.org/","Discover interactive science learning resources and virtual lab activities."],
+["Learn.Genetics","https://learn.genetics.utah.edu/","Explore genetics, biology and biotechnology through interactive resources."],
+["Science Buddies","https://www.sciencebuddies.org/","Discover science projects, experiments and STEM activities."],
+["Exploratorium","https://www.exploratorium.edu/","Explore science, art and perception through interactive exhibits and activities."],
+["National Geographic Education","https://education.nationalgeographic.org/","Discover educational resources about nature, geography and the environment."],
+["NASA Science","https://science.nasa.gov/","Explore scientific research and discoveries about Earth, the Solar System and the universe."],
+["NOAA Education","https://www.noaa.gov/education","Find educational resources about oceans, weather, climate and the atmosphere."],
+["USGS Education","https://www.usgs.gov/educational-resources","Explore resources about geology, natural hazards, water and the environment."],
+["Science News Explores","https://www.snexplores.org/","Read accessible science news and explanations of scientific discoveries."],
+["New Scientist","https://www.newscientist.com/","Explore science and technology news, discoveries and research."],
+["ScienceDaily","https://www.sciencedaily.com/","Read summaries of recent scientific research and discoveries."],
+["Biology LibreTexts","https://bio.libretexts.org/","Access open educational materials covering biology topics."],
+["Chemistry LibreTexts","https://chem.libretexts.org/","Explore open chemistry textbooks and reference materials."],
+["The Biology Corner","https://www.biologycorner.com/","Find biology activities, diagrams and educational resources."],
+["Encyclopedia of Life","https://eol.org/","Explore information and media about biodiversity and living organisms."],
+["Biodiversity Heritage Library","https://www.biodiversitylibrary.org/","Access digitised literature about biodiversity and natural history."]
+]
+},
+
+{
+title: "🔭 Physics & Astronomy",
+description: "Discover physics resources, astronomy databases, space missions, interactive sky maps and scientific discoveries.",
+items: [
+["NASA","https://www.nasa.gov/","Explore space missions, astronomy discoveries and scientific research."],
+["European Space Agency","https://www.esa.int/","Discover European space missions, satellite projects and astronomy news."],
+["Hubble Space Telescope","https://science.nasa.gov/mission/hubble/","Explore images and discoveries from the Hubble Space Telescope."],
+["James Webb Space Telescope","https://science.nasa.gov/mission/webb/","Discover observations and images from the James Webb Space Telescope."],
+["Stellarium Web","https://stellarium-web.org/","Explore an interactive planetarium and identify objects in the night sky."],
+["Heavens-Above","https://www.heavens-above.com/","Find satellite passes, the International Space Station and astronomical information."],
+["JPL Solar System","https://science.nasa.gov/solar-system/","Explore planets, moons, asteroids and other Solar System objects."],
+["NASA Eyes","https://eyes.nasa.gov/","Explore interactive visualisations of spacecraft, planets and space missions."],
+["In-The-Sky.org","https://in-the-sky.org/","Find astronomical events, sky charts and observing information."],
+["Physics Classroom","https://www.physicsclassroom.com/","Explore physics explanations, activities and interactive resources."],
+["HyperPhysics","http://hyperphysics.phy-astr.gsu.edu/","Browse interconnected explanations of physics and astronomy concepts."],
+["Walter Fendt","https://www.walter-fendt.de/html5/eng/","Use interactive physics and mathematics applets."],
+["oPhysics","https://ophysics.com/","Explore interactive physics simulations and demonstrations."],
+["CERN","https://home.cern/","Discover particle physics research and information about the universe."],
+["CERN Particle Adventure","https://particleadventure.org/","Explore elementary particles and the fundamentals of particle physics."],
+["LIGO","https://www.ligo.caltech.edu/","Discover gravitational-wave astronomy and the science behind LIGO."],
+["Phys.org","https://phys.org/","Read news and discoveries from physics, astronomy and other sciences."],
+["Space.com","https://www.space.com/","Explore astronomy news, space missions and skywatching information."],
+["Sky & Telescope","https://skyandtelescope.org/","Find astronomy news, observing guides and sky information."],
+["The Planetary Society","https://www.planetary.org/","Explore planetary science, space exploration and mission updates."]
+]
+},
+
+{
+title: "💻 Computer Science",
+description: "Explore programming platforms, computer science resources, coding environments, algorithms and software development tools.",
+items: [
+["CS50","https://cs50.harvard.edu/","Explore Harvard's computer science courses and programming resources."],
+["freeCodeCamp","https://www.freecodecamp.org/","Practise programming through interactive lessons and coding projects."],
+["The Odin Project","https://www.theodinproject.com/","Explore a free open-source web development curriculum."],
+["MDN Web Docs","https://developer.mozilla.org/","Find documentation and references for HTML, CSS, JavaScript and web technologies."],
+["W3Schools","https://www.w3schools.com/","Browse programming and web development references with interactive examples."],
+["Code.org","https://code.org/","Explore coding activities, programming projects and computer science resources."],
+["Scratch","https://scratch.mit.edu/","Create interactive stories, animations and games using visual programming."],
+["Exercism","https://exercism.org/","Practise programming with coding exercises in many languages."],
+["GitHub Skills","https://skills.github.com/","Explore interactive activities for using GitHub and development workflows."],
+["Kaggle Learn","https://www.kaggle.com/learn","Practise data science, Python, machine learning and data analysis."],
+["SQLBolt","https://sqlbolt.com/","Practise SQL queries through interactive lessons and exercises."],
+["SQLZoo","https://sqlzoo.net/","Explore interactive SQL tutorials and database exercises."],
+["Replit","https://replit.com/","Write, run and share code in an online development environment."],
+["Codewars","https://www.codewars.com/","Solve programming challenges and practise coding skills."],
+["LeetCode","https://leetcode.com/","Practise algorithms, data structures and programming problems."],
+["HackerRank","https://www.hackerrank.com/","Explore coding challenges in programming, SQL and computer science."],
+["Project Euler","https://projecteuler.net/","Solve mathematical and computational problems using programming."],
+["Roadmap.sh","https://roadmap.sh/","Explore visual roadmaps covering programming and technology careers."],
+["Python.org","https://www.python.org/","Find the official Python programming language website, documentation and downloads."],
+["Git","https://git-scm.com/","Access the official Git version control system and its documentation."]
+]
+},
+
+{
+title: "🧩 Interactive Simulators",
+description: "Experiment with interactive simulations, virtual laboratories, scientific models and digital environments.",
+items: [
+["PhET Interactive Simulations","https://phet.colorado.edu/","Explore free interactive simulations in physics, chemistry, biology and mathematics."],
+["GeoGebra","https://www.geogebra.org/","Experiment with interactive geometry, algebra, graphs and mathematical models."],
+["Desmos","https://www.desmos.com/","Explore graphs, functions and interactive mathematical visualisations."],
+["Falstad Circuit Simulator","https://www.falstad.com/circuit/","Build and experiment with electronic circuits in an interactive simulator."],
+["Tinkercad","https://www.tinkercad.com/","Create 3D designs and experiment with electronic circuits and coding."],
+["Algodoo","http://www.algodoo.com/","Create and experiment with interactive 2D physics simulations."],
+["oPhysics","https://ophysics.com/","Experiment with interactive physics models and demonstrations."],
+["Walter Fendt","https://www.walter-fendt.de/html5/eng/","Explore physics and mathematics simulations in your browser."],
+["The Physics Classroom Interactives","https://www.physicsclassroom.com/Physics-Interactives","Experiment with interactive physics activities and models."],
+["Concord Consortium","https://learn.concord.org/","Explore interactive science and mathematics models and activities."],
+["ChemCollective","https://chemcollective.org/","Use virtual chemistry laboratories and interactive chemistry activities."],
+["Molecular Workbench","https://mw.concord.org/","Explore interactive molecular science and physics simulations."],
+["NetLogo Web","https://netlogoweb.org/","Run and explore agent-based models and simulations in your browser."],
+["Stellarium Web","https://stellarium-web.org/","Explore an interactive sky map and virtual planetarium."],
+["NASA Eyes","https://eyes.nasa.gov/","Explore interactive 3D visualisations of space missions and the Solar System."],
+["NASA Solar System Simulator","https://space.jpl.nasa.gov/","Visualise the positions and movements of planets and spacecraft."],
+["ExploreLearning","https://www.explorelearning.com/","Discover interactive STEM simulations and virtual learning activities. Access may require a subscription."],
+["PraxiLabs","https://praxilabs.com/","Explore virtual science laboratories and interactive experiments."],
+["PhET Circuit Construction Kit","https://phet.colorado.edu/en/simulations/circuit-construction-kit-dc","Build and test virtual electrical circuits."],
+["Mathigon Polypad","https://mathigon.org/polypad","Experiment with virtual mathematical objects, shapes, numbers and visual models."]
+]
+},
+
+{
+title: "📘 Dictionaries & Translators",
+description: "Find definitions, translations, pronunciation guides, terminology databases and multilingual reference tools.",
+items: [
+["Cambridge Dictionary","https://dictionary.cambridge.org/","Look up English definitions, translations, examples and pronunciation."],
+["Oxford Learner's Dictionaries","https://www.oxfordlearnersdictionaries.com/","Explore English definitions, example sentences and pronunciation guides."],
+["Merriam-Webster","https://www.merriam-webster.com/","Search English definitions, synonyms, antonyms and word usage."],
+["Collins Dictionary","https://www.collinsdictionary.com/","Find definitions, translations and language examples."],
+["Dictionary.com","https://www.dictionary.com/","Look up English words, meanings, synonyms and spelling."],
+["WordReference","https://www.wordreference.com/","Use multilingual dictionaries, translations and language forums."],
+["Reverso Context","https://context.reverso.net/translation/","Explore translations with examples taken from real contexts."],
+["Linguee","https://www.linguee.com/","Compare translations and bilingual examples from online texts."],
+["DeepL Translator","https://www.deepl.com/translator","Translate texts and documents between multiple languages."],
+["Google Translate","https://translate.google.com/","Translate text, documents, websites and conversations between languages."],
+["Microsoft Translator","https://www.bing.com/translator","Translate text and web content between different languages."],
+["DLE - Real Academia Española","https://dle.rae.es/","Consult definitions and usage information for Spanish words."],
+["Diccionari.cat","https://www.diccionari.cat/","Look up Catalan definitions, synonyms and language information."],
+["DIEC","https://dlc.iec.cat/","Consult the official dictionary of the Institut d'Estudis Catalans."],
+["TERMCAT","https://www.termcat.cat/","Search Catalan terminology and specialised vocabulary databases."],
+["IATE","https://iate.europa.eu/","Explore the European Union's multilingual terminology database."],
+["Glosbe","https://glosbe.com/","Search multilingual dictionaries and translation examples."],
+["Wiktionary","https://www.wiktionary.org/","Explore definitions, etymologies, translations and linguistic information."],
+["Forvo","https://forvo.com/","Listen to native-speaker pronunciations of words in many languages."],
+["Wordnik","https://www.wordnik.com/","Explore English definitions, examples, related words and usage."]
+]
+}
+
+];
+
+function createCard(item) {
+    const [name, url, description] = item;
+    const domain = new URL(url).hostname.replace(/^www\./, "");
+
+    return `
+        <a class="edu-card"
+           href="${url}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <div class="logo-box">
+                <img
+                    src="https://www.google.com/s2/favicons?domain=${domain}&sz=128"
+                    alt="${name} logo"
+                    loading="lazy">
+            </div>
+
+            <h3>${name}</h3>
+            <p>${description}</p>
+            <span class="visit">VISIT WEBSITE →</span>
+        </a>
+    `;
+}
+
+const categoryIds = {
+    "📚 Courses": "courses",
+    "🌍 Languages": "languages",
+    "📖 Digital Libraries": "digital-libraries",
+    "➗ Maths": "maths",
+    "🧪 Science": "science",
+    "🔭 Physics & Astronomy": "physics-astronomy",
+    "💻 Computer Science": "computer-science",
+    "🧩 Interactive Simulators": "interactive-simulators",
+    "📘 Dictionaries & Translators": "dictionaries-translators"
+};
+
+function createCategory(category) {
+    const id = categoryIds[category.title];
+
+    return `
+        <section class="edu-section fade-section" id="${id}">
+            <h2 class="edu-heading">${category.title}</h2>
+            <p class="edu-description">${category.description}</p>
+            <div class="edu-grid">
+                ${category.items.map(createCard).join("")}
+            </div>
+        </section>
+    `;
+}
+
+document.getElementById("education-content").innerHTML =
+    categories.map(createCategory).join("");
+
+/* ===== FADE-IN ON SCROLL ===== */
+
+const fadeObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                fadeObserver.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.08
+    }
+);
+
+document.querySelectorAll(".fade-section").forEach(section => {
+    fadeObserver.observe(section);
+});
+
+
+/* ===== ANIMATED KNOWLEDGE NETWORK ===== */
+
+const canvas = document.getElementById("knowledge-network");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let animationFrame;
+
+function resizeNetwork() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    particles = [];
+
+    const amount = Math.max(25, Math.floor(rect.width / 14));
+
+    for (let i = 0; i < amount; i++) {
+        particles.push({
+            x: Math.random() * rect.width,
+            y: Math.random() * rect.height,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.22,
+            radius: Math.random() * 1.8 + 1
+        });
+    }
+}
+
+function drawNetwork() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach((p, i) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#45D6E8";
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = "#45D6E8";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        for (let j = i + 1; j < particles.length; j++) {
+
+            const other = particles[j];
+
+            const dx = p.x - other.x;
+            const dy = p.y - other.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 125) {
+
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(other.x, other.y);
+
+                ctx.strokeStyle =
+                    `rgba(69, 214, 232, ${0.22 * (1 - distance / 125)})`;
+
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+            }
+        }
+    });
+
+    animationFrame = requestAnimationFrame(drawNetwork);
+}
+
+const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+resizeNetwork();
+
+if (!reduceMotion) {
+    drawNetwork();
+}
+
+window.addEventListener("resize", resizeNetwork);
+
+
+</script>
+
+</body>
+</html>

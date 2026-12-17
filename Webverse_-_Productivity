@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productivity | Webverse</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 25px 20px 50px;
+    background: #162B3B;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+}
+
+/* HERO */
+
+.edu-hero {
+    text-align: center;
+    padding: 35px 15px 25px;
+    margin-bottom: 30px;
+}
+
+.hero-title {
+    display: inline-block;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #FFFFFF, #45D6E8, #9BDBFF, #FFFFFF);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: titleGradient 6s linear infinite;
+}
+
+.hero-line {
+    width: 100px;
+    height: 4px;
+    margin: 15px auto 20px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, transparent, #45D6E8, #FFFFFF, #45D6E8, transparent);
+    background-size: 200% 100%;
+    animation: lineMove 4s linear infinite;
+}
+
+.hero-description {
+    max-width: 850px;
+    margin: 0 auto;
+    color: #B8C9D5;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+@keyframes titleGradient {
+    to { background-position: 250% center; }
+}
+
+@keyframes lineMove {
+    to { background-position: 200% 0; }
+}
+
+/* TABLE OF CONTENTS */
+
+.edu-index {
+    max-width: 1050px;
+    margin: 25px auto 55px;
+    padding: 25px;
+    background: #203D50;
+    border: 1px solid rgba(69, 214, 232, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.edu-index h2 {
+    margin: 0 0 20px;
+    color: #45D6E8;
+    font-size: 21px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.index-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.index-link {
+    display: block;
+    padding: 13px 16px;
+    color: #FFFFFF;
+    background: #29485B;
+    border: 1px solid rgba(69, 214, 232, 0.2);
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.index-link:hover {
+    color: #45D6E8;
+    background: #34566B;
+    border-color: #45D6E8;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(69,214,232,0.15);
+}
+
+/* CATEGORY SECTIONS */
+
+.edu-section {
+    max-width: 1200px;
+    margin: 0 auto 65px;
+    scroll-margin-top: 20px;
+}
+
+.edu-heading {
+    position: relative;
+    margin: 0 0 12px;
+    padding-bottom: 15px;
+    color: #45D6E8;
+    font-size: 25px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.edu-heading::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 75px;
+    height: 3px;
+    border-radius: 5px;
+    background: #45D6E8;
+}
+
+.edu-description {
+    max-width: 950px;
+    margin: 0 0 25px;
+    color: #B8C9D5;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* RESOURCE GRID */
+
+.edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.edu-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 22px;
+    color: #FFFFFF;
+    background: #29485B;
+    border: 1px solid rgba(69, 214, 232, 0.18);
+    border-radius: 20px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.edu-card:hover {
+    transform: translateY(-7px);
+    border-color: #45D6E8;
+    box-shadow: 0 10px 28px rgba(69, 214, 232, 0.16);
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 16px;
+    padding: 8px;
+    background: #FFFFFF;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+.edu-card:hover .logo-box {
+    transform: rotate(-5deg) scale(1.07);
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.edu-card h3 {
+    margin: 0 0 10px;
+    color: #FFFFFF;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.edu-card p {
+    margin: 0 0 18px;
+    color: #B8C9D5;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: justify;
+    flex-grow: 1;
+}
+
+.visit {
+    margin-top: auto;
+    color: #45D6E8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+}
+
+/* BACK TO TOP */
+
+.back-top {
+    display: table;
+    margin: 0 auto 20px;
+    padding: 12px 22px;
+    color: #45D6E8;
+    background: #203D50;
+    border: 1px solid rgba(69,214,232,0.35);
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.back-top:hover {
+    color: #162B3B;
+    background: #45D6E8;
+    transform: translateY(-3px);
+}
+
+/* FADE IN */
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .edu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px 12px 35px;
+    }
+
+    .edu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .index-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edu-index {
+        padding: 18px;
+    }
+
+    .edu-heading {
+        font-size: 21px;
+    }
+
+    .hero-description,
+    .edu-description {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<header class="edu-hero" id="top">
+    <h1 class="hero-title">PRODUCTIVITY</h1>
+    <div class="hero-line"></div>
+    <p class="hero-description">
+        Discover digital tools designed to help you organize your tasks,
+        manage your time, plan your days, take notes and stay focused.
+        Explore a collection of productivity resources that make everyday
+        work, studying and personal projects easier to manage.
+    </p>
+</header>
+
+<!-- TABLE OF CONTENTS -->
+
+<nav class="edu-index">
+    <h2>EXPLORE PRODUCTIVITY</h2>
+    <div class="index-grid">
+        <a class="index-link" href="#task-management">01 · TASK MANAGEMENT</a>
+        <a class="index-link" href="#calendars">02 · CALENDARS &amp; SCHEDULES</a>
+        <a class="index-link" href="#digital-planners">03 · DIGITAL PLANNERS</a>
+        <a class="index-link" href="#note-taking">04 · NOTE-TAKING TOOLS</a>
+        <a class="index-link" href="#timers">05 · TIMERS &amp; FOCUS TOOLS</a>
+    </div>
+</nav>
+
+<main id="productivity-content"></main>
+
+<a class="back-top" href="#top">↑ BACK TO TOP</a>
+
+<script>
+const categories = [
+
+{
+    id: "task-management",
+    title: "TASK MANAGEMENT",
+    description: "Organize your responsibilities, create task lists, track projects and manage your daily workflow. These platforms help you break down complex projects into manageable tasks and keep everything organized.",
+    resources: [
+        ["Todoist", "https://todoist.com", "A task management platform for organizing personal tasks, projects and daily priorities."],
+        ["Trello", "https://trello.com", "A visual project management tool that uses boards, lists and cards to organize workflows."],
+        ["Asana", "https://asana.com", "A work management platform for planning projects, assigning tasks and tracking progress."],
+        ["ClickUp", "https://clickup.com", "An all-in-one productivity platform combining tasks, projects, documents and team collaboration."],
+        ["Monday.com", "https://monday.com", "A customizable work management platform for organizing projects and tracking team activities."],
+        ["TickTick", "https://ticktick.com", "A task manager with lists, reminders, recurring tasks and built-in productivity features."],
+        ["Microsoft To Do", "https://www.microsoft.com/microsoft-365/microsoft-to-do-list-app", "A simple task management application for creating lists, reminders and daily plans."],
+        ["Google Tasks", "https://tasks.google.com", "A lightweight task manager integrated with Google Workspace and Google Calendar."],
+        ["Any.do", "https://www.any.do", "A task management application for organizing daily activities, reminders and shopping lists."],
+        ["Remember The Milk", "https://www.rememberthemilk.com", "A task management service for creating lists, setting reminders and managing priorities."],
+        ["MeisterTask", "https://www.meistertask.com", "A visual task and project management tool with customizable workflows."],
+        ["Basecamp", "https://basecamp.com", "A project management platform that brings tasks, communication and project files together."],
+        ["Jira", "https://www.atlassian.com/software/jira", "A project tracking platform designed for managing tasks, issues and development workflows."],
+        ["Linear", "https://linear.app", "A streamlined issue and project tracking tool for organizing team work."],
+        ["Habitica", "https://habitica.com", "A gamified task manager that turns everyday goals and habits into a role-playing experience."],
+        ["Akiflow", "https://akiflow.com", "A productivity workspace for collecting tasks and organizing them into a daily schedule."],
+        ["Sunsama", "https://sunsama.com", "A daily planning tool that helps organize tasks and create realistic work schedules."],
+        ["Motion", "https://www.usemotion.com", "A planning platform that helps organize tasks and schedules using automated calendar planning."],
+        ["Things", "https://culturedcode.com/things/", "A personal task manager for Apple devices, designed to organize projects and daily tasks."],
+        ["Workflowy", "https://workflowy.com", "An outline-based workspace for organizing tasks, ideas, projects and notes."]
+    ]
+},
+
+{
+    id: "calendars",
+    title: "CALENDARS & SCHEDULES",
+    description: "Plan events, organize appointments and keep track of important dates. These calendar and scheduling services help you coordinate your personal activities, schoolwork and professional commitments.",
+    resources: [
+        ["Google Calendar", "https://calendar.google.com", "A digital calendar for scheduling events, setting reminders and managing appointments."],
+        ["Microsoft Outlook Calendar", "https://outlook.live.com/calendar", "A calendar service integrated with Outlook for managing events and schedules."],
+        ["Apple Calendar", "https://www.icloud.com/calendar", "A calendar application for organizing events and synchronizing schedules across Apple devices."],
+        ["Proton Calendar", "https://proton.me/calendar", "A privacy-focused calendar for organizing events and managing personal schedules."],
+        ["Notion Calendar", "https://www.notion.com/product/calendar", "A calendar application that connects schedules with tasks and Notion workspace content."],
+        ["Fantastical", "https://flexibits.com/fantastical", "A calendar application with event management, scheduling and multiple calendar integrations."],
+        ["TimeTree", "https://timetreeapp.com", "A shared calendar designed for coordinating activities and schedules with other people."],
+        ["Calendly", "https://calendly.com", "A scheduling platform that allows people to book appointments based on availability."],
+        ["Doodle", "https://doodle.com", "A scheduling tool for finding suitable meeting dates and coordinating group availability."],
+        ["Cal.com", "https://cal.com", "An appointment scheduling platform for organizing meetings and managing availability."],
+        ["Morgen", "https://www.morgen.so", "A calendar and task planning application that brings schedules and tasks together."],
+        ["Teamup", "https://www.teamup.com", "A shared calendar platform for coordinating activities, teams and events."],
+        ["Zoho Calendar", "https://www.zoho.com/calendar/", "An online calendar for scheduling events, sharing calendars and organizing appointments."],
+        ["Cozi", "https://www.cozi.com", "A shared family organizer with calendars, shopping lists and activity schedules."],
+        ["Tweek", "https://tweek.so", "A minimalist weekly planner for organizing tasks and activities in a calendar format."],
+        ["Reclaim AI", "https://reclaim.ai", "A smart scheduling tool that helps organize tasks, habits and meetings around your calendar."],
+        ["Clockwise", "https://www.getclockwise.com", "A calendar optimization tool designed to help organize meetings and protect focus time."],
+        ["SavvyCal", "https://savvycal.com", "A scheduling service for sharing availability and arranging meetings."],
+        ["When2meet", "https://www.when2meet.com", "A simple availability coordination tool for finding suitable times for group activities."],
+        ["Teamup Calendar", "https://teamup.com", "A collaborative calendar service for organizing shared schedules and events."]
+    ]
+},
+
+{
+    id: "digital-planners",
+    title: "DIGITAL PLANNERS",
+    description: "Create structured daily, weekly and monthly plans using digital planning tools. Explore applications and platforms for organizing goals, routines, projects and personal schedules.",
+    resources: [
+        ["Goodnotes", "https://www.goodnotes.com", "A digital notebook and planning application for handwritten notes, documents and planners."],
+        ["Notability", "https://notability.com", "A digital note-taking and planning application with handwriting and document annotation features."],
+        ["Zinnia", "https://www.pixiteapps.com/zinnia", "A digital journaling and planning application with customizable layouts and creative templates."],
+        ["Penly", "https://penly.net", "A digital planner and note-taking application designed for handwritten planning."],
+        ["Structured", "https://structured.app", "A visual daily planner that organizes tasks and activities along a timeline."],
+        ["Planner Pro", "https://plannerpro.app", "A personal organizer combining calendars, tasks and notes in one application."],
+        ["Canva Planners", "https://www.canva.com/planners/templates/", "A collection of customizable planner templates for creating personal digital planners."],
+        ["Notion Templates", "https://www.notion.com/templates", "A library of templates for creating digital planners, trackers and personal dashboards."],
+        ["Passion Planner", "https://passionplanner.com", "A planning system with layouts designed for organizing goals, priorities and daily activities."],
+        ["My Daily Planners", "https://mydailyplanners.com", "A collection of digital planning resources and templates for everyday organization."],
+        ["Artful Agenda", "https://artfulagenda.com", "A digital planner combining calendar events, tasks and customizable planning layouts."],
+        ["Ellie Planner", "https://ellieplanner.com", "A daily planning application for organizing tasks and time blocks."],
+        ["Moleskine Journey", "https://www.moleskine.com", "A digital journaling and planning experience from the Moleskine brand."],
+        ["Lunatask", "https://lunatask.app", "A personal organizer combining tasks, habits, notes and routines."],
+        ["Tweek", "https://tweek.so", "A clean weekly planning workspace for organizing activities and priorities."],
+        ["Milanote", "https://milanote.com", "A visual workspace for collecting ideas, planning projects and arranging information."],
+        ["Taskade", "https://www.taskade.com", "A collaborative workspace for creating structured plans, task lists and project outlines."],
+        ["Amplenote", "https://www.amplenote.com", "A productivity application combining notes, tasks, calendars and planning."],
+        ["Anytype", "https://anytype.io", "A personal workspace for organizing information, projects and connected planning systems."],
+        ["Capacities", "https://capacities.io", "A personal knowledge workspace for organizing notes, projects and everyday information."]
+    ]
+},
+
+{
+    id: "note-taking",
+    title: "NOTE-TAKING TOOLS",
+    description: "Capture ideas, write notes and organize information in digital workspaces. These tools offer different ways to create notebooks, manage knowledge, collect research and keep important information accessible.",
+    resources: [
+        ["Microsoft OneNote", "https://www.onenote.com", "A digital notebook for organizing notes, drawings, documents and information into sections."],
+        ["Evernote", "https://evernote.com", "A note-taking application for capturing ideas, documents, web content and personal information."],
+        ["Obsidian", "https://obsidian.md", "A knowledge management application that connects notes through linked documents and graphs."],
+        ["Joplin", "https://joplinapp.org", "An open-source note-taking application with notebooks, organization and synchronization options."],
+        ["Standard Notes", "https://standardnotes.com", "A privacy-focused note-taking application for storing and organizing personal notes."],
+        ["Simplenote", "https://simplenote.com", "A lightweight note-taking application focused on writing, searching and synchronizing notes."],
+        ["Google Keep", "https://keep.google.com", "A simple note and list application for capturing reminders, ideas and quick information."],
+        ["Apple Notes", "https://www.icloud.com/notes", "A note-taking application for writing, organizing and synchronizing notes across Apple devices."],
+        ["Bear", "https://bear.app", "A writing and note-taking application with tags and Markdown support."],
+        ["Craft", "https://www.craft.do", "A document and note-taking workspace for creating organized pages and connected information."],
+        ["UpNote", "https://getupnote.com", "A note-taking application for organizing notebooks, documents and personal ideas."],
+        ["Logseq", "https://logseq.com", "An open-source knowledge management tool based on outlining and linked notes."],
+        ["Anytype", "https://anytype.io", "A personal knowledge management workspace for organizing notes and connected information."],
+        ["Capacities", "https://capacities.io", "A structured note-taking application for connecting ideas, people, projects and knowledge."],
+        ["Reflect", "https://reflect.app", "A note-taking application that connects ideas and supports personal knowledge management."],
+        ["Heptabase", "https://heptabase.com", "A visual knowledge management workspace for organizing research and connecting ideas."],
+        ["Milanote", "https://milanote.com", "A visual workspace for collecting notes, images, links and creative ideas."],
+        ["Notesnook", "https://notesnook.com", "An encrypted note-taking application for organizing personal information and notebooks."],
+        ["Zoho Notebook", "https://www.zoho.com/notebook/", "A digital notebook for collecting text, images, audio and other types of notes."],
+        ["Dropbox Paper", "https://www.dropbox.com/paper", "A collaborative document workspace for writing, organizing ideas and sharing notes."]
+    ]
+},
+
+{
+    id: "timers",
+    title: "TIMERS & FOCUS TOOLS",
+    description: "Manage your time, structure work sessions and create a more focused environment. These tools include timers, Pomodoro applications, time trackers and focus utilities to help you organize your working rhythm.",
+    resources: [
+        ["Pomofocus", "https://pomofocus.io", "A customizable Pomodoro timer for organizing work sessions and breaks."],
+        ["Forest", "https://www.forestapp.cc", "A focus application that encourages users to stay on task through a virtual tree-growing experience."],
+        ["Focus To-Do", "https://www.focustodo.cn", "A productivity application combining a Pomodoro timer, task lists and time tracking."],
+        ["Toggl Track", "https://toggl.com/track/", "A time-tracking tool for recording how time is spent across activities and projects."],
+        ["Clockify", "https://clockify.me", "A time tracker for recording work sessions and reviewing time usage."],
+        ["RescueTime", "https://www.rescuetime.com", "A time management tool that provides insights into digital activity and productivity habits."],
+        ["Freedom", "https://freedom.to", "A digital focus tool that helps users manage distractions during planned work sessions."],
+        ["Cold Turkey", "https://getcoldturkey.com", "A distraction management application with tools for organizing focused computer sessions."],
+        ["Session", "https://www.stayinsession.com", "A focus timer designed to structure work periods and encourage regular breaks."],
+        ["Flow", "https://flowapp.info", "A Pomodoro-style timer for organizing focused work sessions and breaks."],
+        ["Marinara Timer", "https://marinaratimer.com", "A simple online timer with Pomodoro, custom timer and kitchen timer modes."],
+        ["TomatoTimer", "https://tomato-timer.com", "A straightforward online Pomodoro timer for managing work and break intervals."],
+        ["Focusmate", "https://www.focusmate.com", "A virtual coworking platform that helps people structure focused work sessions."],
+        ["Noisli", "https://www.noisli.com", "A background sound generator for creating personalized working and concentration environments."],
+        ["Tide", "https://tide.fm", "A focus and relaxation application combining timers with ambient sounds."],
+        ["Endel", "https://endel.io", "An adaptive sound platform designed for different activities and environments."],
+        ["Brain.fm", "https://www.brain.fm", "An audio platform offering sound experiences designed for focus and other activities."],
+        ["Focus Keeper", "https://focuskeeper.co", "A Pomodoro timer application for structuring focused work and rest intervals."],
+        ["Time Timer", "https://www.timetimer.com", "A visual timer that represents the passage of time through a disappearing colored area."],
+        ["Online Stopwatch", "https://www.online-stopwatch.com", "A collection of online timers, stopwatches and countdown tools for everyday use."]
+    ]
+}
+
+];
+
+/* CREATE CATEGORY SECTIONS */
+
+const container = document.getElementById("productivity-content");
+
+categories.forEach(category => {
+
+    const section = document.createElement("section");
+    section.className = "edu-section fade-in";
+    section.id = category.id;
+
+    section.innerHTML = `
+        <h2 class="edu-heading">${category.title}</h2>
+        <p class="edu-description">${category.description}</p>
+        <div class="edu-grid"></div>
+    `;
+
+    const grid = section.querySelector(".edu-grid");
+
+    category.resources.forEach(resource => {
+
+        const [name, url, description] = resource;
+
+        const domain = new URL(url).hostname.replace("www.", "");
+
+        const card = document.createElement("a");
+        card.className = "edu-card";
+        card.href = url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+
+        card.innerHTML = `
+            <div class="logo-box">
+                <img
+                    src="https://www.google.com/s2/favicons?domain=${domain}&sz=128"
+                    alt="${name} logo"
+                    loading="lazy"
+                >
+            </div>
+
+            <h3>${name}</h3>
+            <p>${description}</p>
+            <span class="visit">VISIT WEBSITE →</span>
+        `;
+
+        grid.appendChild(card);
+    });
+
+    container.appendChild(section);
+});
+
+/* FADE-IN ANIMATION */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.08
+});
+
+document.querySelectorAll(".fade-in").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
